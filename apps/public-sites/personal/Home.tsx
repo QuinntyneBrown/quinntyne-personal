@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import { PageFrame, Portrait, More, Props, Page } from "./PublicPersonal";
 export const args = {
-  portrait: "../images/avatar.jpg",
+  portrait: "../images/avatar-400.webp",
   location: "Toronto, Canada",
 };
 export const argTypes = {

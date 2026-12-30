@@ -9,7 +9,7 @@ export type Props = { go?: Go };
 export const hub = "https://github.com/QuinntyneBrown";
 export const portfolio = "../portfolio/index.html";
 export const email = "hello@quinton.com";
-export const avatar = "../images/avatar.jpg";
+export const avatar = "../images/avatar-400.webp";
 export const photos = [
   ["1500648767791-00dcc994a43e", "Portrait study"],
   ["1517935706615-2717063c2225", "Toronto"],
@@ -17,7 +17,7 @@ export const photos = [
   ["1492691527719-9d1e07e534b4", "Behind the lens"],
 ];
 export function img(id: string, width = 950) {
-  return "../images/" + id + ".jpg";
+  return "../images/" + id + (width <= 950 ? "-960" : "-2000") + ".webp";
 }
 export function Portrait({
   src = avatar,
@@ -154,7 +154,9 @@ export function PageFrame({
             ))}
           </nav>
         </header>
-        <main id="main" tabIndex={-1}>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <footer className="qb-footer">
           <Link to="home" go={goTo} className="qb-name">
             <Mark size={24} color="currentColor" accent="#E44724" />
