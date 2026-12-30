@@ -1,0 +1,51 @@
+@startuml
+title UML sequence behaviour — Reject unsafe GitHub links and handle catalog fallbacks
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "OpenSourceListPage" as sourcePage
+  participant "ProjectDetailPage" as detailPage
+end box
+box "Frontend — Client State and Policy" #ECFDF3
+  participant "ExternalLinkPolicy" as policy
+  participant "ProjectCatalogNavigator" as nav
+  participant "StaticProjectCatalogStore" as store
+end box
+
+alt Non-HTTPS or malformed GitHub URL in static data
+  sourcePage -> policy : validateGitHubLink("http://..." or "javascript:...", opensNewContext) (L2-042 [Proposed policy], L2-043)
+  policy --> sourcePage : ValidatedExternalLink(status=RejectedUnsafe, href=null)
+  sourcePage --> visitor : Omit unsafe anchor href and render non-clickable label (L2-042, L2-047)
+else Unknown project slug requested on 0Project
+  visitor -> detailPage : Open 0Project with unrecognized slug
+  detailPage -> nav : openProjectBySlug(unknownSlug)
+  nav -> store : findBySlug(unknownSlug)
+  store --> nav : null
+  nav -> nav : Transition to UnknownProjectFallback and select position 1 (N >= 1) (L2-043)
+  nav -> store : getAtPosition(1)
+  store --> nav : First OpenSourceProject
+  nav --> detailPage : Fallback project 1 (zero workspace backend calls)
+  detailPage --> visitor : Render project 1 cleanly with cyclic Next operable (L2-043, L2-047)
+else Empty static catalog (N == 0)
+  visitor -> sourcePage : Open 0Source screen
+  sourcePage -> store : loadCatalog()
+  store --> sourcePage : OrderedProjectCatalog (count = 0)
+  sourcePage -> nav : Set state = EmptyCatalog (L2-047)
+  sourcePage --> visitor : Render static empty-list notice keeping primary site navigation accessible
+end
+@enduml

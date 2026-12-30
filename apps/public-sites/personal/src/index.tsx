@@ -37,19 +37,24 @@ export const argTypes = {
   contactEmail: { control: "text" },
   portfolioUrl: { control: "text" },
 };
-export const pages: Record<string, Page> = {
-  qE3GaSLvjVfe2aDaLAYEKU: "home",
-  i4tj7omakXaXfqeGwKqUNp: "about",
-  mqnyAzfpbQaDvrs5dGePy3: "source",
-  vVGNhMpJK8SjdKBBQoeSsu: "project",
-  jMCtiBUwft32UabJssf8zp: "consulting",
-  xyq39nJskb9BzLDKEZZrM6: "photo",
-  fKkkmNs27sxMETtwFAdjhP: "contact",
+export const pages: Record<Page, string> = {
+  home: "qE3GaSLvjVfe2aDaLAYEKU",
+  about: "i4tj7omakXaXfqeGwKqUNp",
+  source: "mqnyAzfpbQaDvrs5dGePy3",
+  project: "vVGNhMpJK8SjdKBBQoeSsu",
+  consulting: "jMCtiBUwft32UabJssf8zp",
+  photo: "xyq39nJskb9BzLDKEZZrM6",
+  contact: "fKkkmNs27sxMETtwFAdjhP",
 };
+const pageByStart: Record<string, Page> = Object.fromEntries(
+  Object.entries(pages).map(([name, id]) => [id, name as Page]),
+);
 type Props = Partial<typeof args> & { start?: string };
 export default function Prototype(props: Props) {
   const { start, contactEmail, portfolioUrl } = { ...args, ...props };
-  const [page, setPage] = useState<Page>(() => pages[start ?? ""] || "home");
+  const [page, setPage] = useState<Page>(
+    () => pageByStart[start ?? ""] || (start && start in pages ? (start as Page) : "home"),
+  );
   const [slug, setSlug] = useState<string>();
   const go: Go = (page, key) => {
     setPage(page);

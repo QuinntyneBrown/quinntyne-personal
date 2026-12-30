@@ -1,0 +1,205 @@
+// Acceptance Test
+// Traces to: L2-040, L2-041, L2-042, L2-043, L2-044, L2-045, L2-046, L2-047, L2-058, L2-061, L2-069
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { resolve, sep } from "node:path";
+import { pathToFileURL } from "node:url";
+import { gzipSync } from "node:zlib";
+import { chromium } from "playwright";
+
+async function openSite(t) {
+  const url = pathToFileURL("dist/personal/index.html");
+  assert.ok(existsSync(url), "missing personal build");
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const p = await browser.newPage();
+  const external = [];
+  p.on("request", (r) => {
+    if (/^https?:/.test(r.url())) external.push(r.url());
+  });
+  t.after(() => assert.deepEqual(external, []));
+  p.setDefaultTimeout(4000);
+  await p.goto(url.href);
+  return p;
+}
+
+test("personal biography, photography, project cycle, consulting and contact", async (t) => {
+  const p = await openSite(t);
+  const nav = (label) =>
+    p.locator("nav").getByText(label, { exact: true }).click();
+  await p.getByText("More about me").click();
+  await p.getByText("See selected photographs").click();
+  const photos = p.locator(".qb-stills img");
+  assert.equal(await photos.count(), 3);
+  await photos.first().click();
+  await p.keyboard.press("ArrowLeft");
+  await p.getByText("03 / 03").waitFor();
+  await p.keyboard.press("Escape");
+  await nav("Open source");
+  assert.equal(
+    await p.locator('.qb-index a[href^="https://github.com/"]').count(),
+    3,
+  );
+  await p.locator(".qb-index button").first().click();
+  const name = await p.locator("h1").innerText();
+  for (let i = 0; i < 3; i++) await p.locator(".qb-band button").last().click();
+  assert.equal(await p.locator("h1").innerText(), name);
+  await nav("Consulting");
+  await p.locator("main button").first().click();
+  const subjects = await p
+    .locator('a[href^="mailto:"]')
+    .evaluateAll((links) =>
+      links.map((l) => new URL(l.href).searchParams.get("subject")),
+    );
+  assert.deepEqual(subjects, [
+    "Software consulting",
+    "Hello, Quinntyne",
+    "Photography",
+  ]);
+  await p.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    }),
+  );
+  await p.getByText("Copy", { exact: true }).click();
+  await p.getByText("Selected", { exact: true }).waitFor();
+  await p.getByText("Copy", { exact: true }).waitFor();
+});
+
+test("personal responsive screens in both themes", async (t) => {
+  const p = await openSite(t);
+  for (const screen of [
+    "home",
+    "about",
+    "source",
+    "project",
+    "consulting",
+    "photo",
+    "contact",
+  ]) {
+    await p.goto(pathToFileURL("dist/personal/" + screen + ".html").href);
+    await p.locator("main").waitFor();
+    for (const colorScheme of ["light", "dark"]) {
+      await p.emulateMedia({ colorScheme });
+      for (const width of [320, 360, 576, 768, 992, 1200, 1280]) {
+        await p.setViewportSize({ width, height: 820 });
+        assert.ok(
+          await p.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          screen + " " + width,
+        );
+      }
+    }
+    assert.ok(
+      await p.evaluate(() =>
+        [...document.images].every((i) => i.alt && i.naturalWidth > 0),
+      ),
+      screen,
+    );
+  }
+});
+
+test("contact copy timer restarts", async (t) => {
+  const p = await openSite(t);
+  await p.locator("nav").getByText("Contact").click();
+  await p.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text) => (window.copied = text) },
+    }),
+  );
+  await p.clock.install();
+  await p.getByText("Copy", { exact: true }).click();
+  await p.clock.fastForward(1900);
+  await p.getByText("Copied", { exact: true }).click();
+  await p.clock.fastForward(1800);
+  assert.ok(await p.getByText("Copied", { exact: true }).isVisible());
+  await p.clock.fastForward(800);
+  assert.ok(await p.getByText("Copy", { exact: true }).isVisible());
+  assert.equal(
+    await p.evaluate(() => window.copied),
+    await p.locator("#qb-email").innerText(),
+  );
+});
+
+test("personal pages pass automated WCAG A and AA checks", async (t) => {
+  const b = await chromium.launch();
+  t.after(() => b.close());
+  const p = await b.newPage();
+  const violations = new Set();
+  for (const screen of readdirSync("dist/personal").filter(
+    (n) => n.endsWith(".html") && n !== "index.html",
+  )) {
+    await p.goto(pathToFileURL("dist/personal/" + screen).href);
+    await p.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+    for (const colorScheme of ["light", "dark"]) {
+      await p.emulateMedia({ colorScheme });
+      const result = await p.evaluate(async () =>
+        (
+          await axe.run({
+            runOnly: {
+              type: "tag",
+              values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+            },
+          })
+        ).violations.map(
+          (v) =>
+            v.id +
+            " " +
+            v.nodes[0].target +
+            " " +
+            v.nodes[0].failureSummary.slice(0, 120),
+        ),
+      );
+      for (const error of result)
+        violations.add("personal " + colorScheme + " " + screen + " " + error);
+    }
+  }
+  assert.equal([...violations].join("\n"), "");
+});
+
+test("personal static HTML and CSP headers are self-contained", async (t) => {
+  const headers = readFileSync("dist/personal/_headers", "utf8");
+  assert.match(headers, /connect-src 'none'/);
+  assert.match(headers, /form-action 'none'/);
+  assert.ok(!headers.includes("blob:"));
+  const b = await chromium.launch();
+  t.after(() => b.close());
+  const p = await b.newPage({ javaScriptEnabled: false });
+  await p.goto(pathToFileURL("dist/personal/index.html").href);
+  assert.ok((await p.locator("main").innerText()).trim());
+});
+
+test("personal critical scripts and styles fit the transfer budget", () => {
+  const bytes = ["js", "css"].reduce(
+    (n, type) =>
+      n + gzipSync(readFileSync("dist/personal/site." + type)).length,
+    0,
+  );
+  console.log("personal", bytes);
+  assert.ok(bytes <= 150000);
+});
+
+test("personal backlog links stay within app and cover L2-040..047 and J48..J53", () => {
+  const appRoot = resolve("apps/public-sites/personal");
+  const root = "apps/public-sites/personal/docs/issues/";
+  const index = readFileSync(root + "README.md", "utf8");
+  const ids = new Set();
+  for (const file of readdirSync(root).filter((f) => /^\d{3}-/.test(f))) {
+    assert.ok(index.includes("(" + file + ")"), file);
+    const body = readFileSync(root + file, "utf8");
+    assert.equal(body.match(/^\*\*Status:\*\*/gm)?.length, 1, file);
+    for (const [, link] of body.matchAll(/\]\(([^)#]+)/g)) {
+      if (/^https?:\/\//.test(link)) continue;
+      const target = resolve(root, link);
+      assert.ok(target.startsWith(appRoot + sep), `Cross-app link: ${link}`);
+      assert.ok(existsSync(target), `Missing link: ${link}`);
+    }
+    if (!body.includes("**Type:** Slice")) continue;
+    for (const id of body.match(/L2-\d{3}|J\d{2}/g) || []) ids.add(id);
+  }
+  for (let n = 40; n <= 47; n++) assert.ok(ids.has("L2-0" + n), "L2-0" + n);
+  for (let n = 48; n <= 53; n++) assert.ok(ids.has("J" + n), "J" + n);
+});

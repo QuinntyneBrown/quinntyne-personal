@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — View consulting services and navigate to 0Source
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Prospective client / visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "ConsultingServicesPage" as consulting
+  participant "OpenSourceListPage" as source
+end box
+box "Frontend — Client State and Routing" #ECFDF3
+  participant "StaticConsultingStore" as store
+  participant "ConsultingHandoffController" as handoff
+end box
+
+visitor -> consulting : Load 0Consulting screen
+consulting -> store : getDocument()
+store --> consulting : ConsultingDocument with offerings and navigation targets (static bundle)
+consulting -> consulting : Render offerings across XS-XL in WCAG AA light/dark theme (L2-044, L2-047)
+consulting --> visitor : Display consulting services, focusable 0Source link, and focusable 0Contact link (L2-044, L2-047)
+
+visitor -> consulting : Activate open-source link via pointer or keyboard Enter
+consulting -> handoff : navigateToOpenSource() (L2-044)
+handoff -> handoff : Transition Rendered -> NavigatingToSource locally (<= 100 ms, zero network calls) (L2-044, L2-047)
+handoff --> source : Mount 0Source view
+source --> visitor : Display open-source project listing without error (L2-044)
+@enduml

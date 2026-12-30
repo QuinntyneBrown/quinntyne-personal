@@ -1,0 +1,108 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Navigate personal home
+
+enum WorkAreaId <<proposed>> {
+  About
+  Source
+  Consulting
+  Photography
+  Contact
+}
+
+enum ThemeMode <<proposed>> {
+  Light
+  Dark
+}
+
+enum MotionPreference <<proposed>> {
+  Standard
+  Reduced
+}
+
+enum ViewportClass <<proposed>> {
+  XS
+  SM
+  MD
+  LG
+  XL
+}
+
+enum HomeRouteState <<proposed>> {
+  Initializing
+  Rendered
+  Navigating
+  FallbackHome
+}
+
+class HomeIntroduction <<proposed>> {
+  +publicTitle: string
+  +introCopy: string
+  +searchDescription: string
+}
+
+class WorkAreaLink <<proposed>> {
+  +areaId: WorkAreaId
+  +label: string
+  +routePath: string
+  +screenId: string
+  +orderIndex: number
+}
+
+class StaticContentManifest <<proposed>> {
+  +home: HomeIntroduction
+  +workAreaLinks: WorkAreaLink[]
+  +getOrderedLinks(): WorkAreaLink[]
+  +findByPath(path: string): WorkAreaLink | null
+}
+
+class PersonalSiteShell <<proposed>> {
+  +activeTheme: ThemeMode
+  +viewport: ViewportClass
+  +renderLandmarks(): void
+  +verifyNoHorizontalOverflow(): boolean
+}
+
+class PersonalHomePage <<proposed>> {
+  +screenId: string
+  +renderIntroduction(intro: HomeIntroduction): void
+  +renderWorkAreaLinks(links: WorkAreaLink[]): void
+  +onActivateLink(areaId: WorkAreaId): void
+}
+
+class StaticRouteController <<proposed>> {
+  +state: HomeRouteState
+  +currentPath: string
+  +navigateLocal(routePath: string): HomeRouteState
+  +recoverUnknownRoute(unknownPath: string): HomeRouteState
+}
+
+class ThemeAndMotionController <<proposed>> {
+  +theme: ThemeMode
+  +motion: MotionPreference
+  +applyTheme(mode: ThemeMode): void
+  +evaluateReducedMotion(): number
+}
+
+PersonalSiteShell *-- PersonalHomePage : mounts
+PersonalHomePage ..> StaticContentManifest : reads
+PersonalHomePage --> StaticRouteController : dispatches navigation
+PersonalSiteShell --> ThemeAndMotionController : observes
+StaticRouteController --> HomeRouteState : tracks
+StaticRouteController ..> StaticContentManifest : resolves path
+StaticContentManifest *-- HomeIntroduction : owns
+StaticContentManifest "1" *-- "5" WorkAreaLink : contains
+WorkAreaLink --> WorkAreaId : identifies
+ThemeAndMotionController --> ThemeMode : manages
+ThemeAndMotionController --> MotionPreference : enforces
+PersonalSiteShell --> ViewportClass : adapts to
+@enduml

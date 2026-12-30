@@ -1,0 +1,57 @@
+@startuml
+title UML sequence behaviour — Cyclically navigate showcase modal images
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "ShowcaseModalDialog" as modal
+end box
+box "Frontend — Client State and Policy" #ECFDF3
+  participant "ShowcaseModalController" as ctrl
+  participant "StaticShowcaseStore" as store
+end box
+box "Browser — Web Platform APIs" #FFF4E5
+  participant "MediaQuery & Layout" as browser
+end box
+
+alt Activate Next arrow
+  visitor -> modal : Click or activate Next control
+  modal -> ctrl : next() (L2-045)
+  alt activeIndex is 1 or 2
+    ctrl -> ctrl : Advance activeIndex = activeIndex + 1 (1->2, 2->3) (L2-045)
+  else activeIndex is 3
+    ctrl -> ctrl : Wrap cyclically to activeIndex = 1 (3->1) (L2-045)
+  end
+else Activate Previous arrow
+  visitor -> modal : Click or activate Previous control
+  modal -> ctrl : previous() (L2-045)
+  alt activeIndex is 2 or 3
+    ctrl -> ctrl : Retreat activeIndex = activeIndex - 1 (3->2, 2->1) (L2-045)
+  else activeIndex is 1
+    ctrl -> ctrl : Wrap cyclically to activeIndex = 3 (1->3) (L2-045)
+  end
+end
+
+ctrl -> store : getBySlideIndex(activeIndex)
+store --> ctrl : Target ShowcasePhoto with explicit width/height and altText
+opt prefers-reduced-motion: reduce [Proposed production policy]
+  browser -> modal : Reduced motion active
+  modal -> modal : Disable non-essential slide animation or cap duration <= 10 ms (L2-047)
+end
+ctrl --> modal : renderSlide(targetPhoto) within <= 100 ms locally (CLS = 0) (L2-045, L2-047)
+modal --> visitor : Display updated photograph with zero layout shift and zero unrequested network calls (L2-045, L2-047)
+@enduml

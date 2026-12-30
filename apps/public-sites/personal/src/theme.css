@@ -1,0 +1,57 @@
+body {
+  overflow-wrap: anywhere;
+}
+.qb-contact nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+.wall button {
+  position: relative;
+}
+.wall button span {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  background: #161815;
+  color: white;
+  font:
+    14px "DM Mono",
+    monospace;
+}
+.qform [role="alert"] {
+  color: #982610;
+}
+@media (prefers-color-scheme: dark) {
+  :root,
+  body,
+  .qb-public {
+    color-scheme: dark;
+    --paper: #191b18;
+    --ink: #f8f7f2;
+    --line: #646961;
+    --dim: #c8c9c2;
+    --muted: #c8c9c2;
+    --ember: #ff896d;
+    --accent: #ff896d;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .qb-public :is(button, a):hover,
+  .qb-top [aria-current],
+  .qform [role="alert"] {
+    color: #ff957f;
+  }
+  .qb-public :is(button, a):focus-visible {
+    outline-color: #ff957f;
+  }
+}
+@font-face {font-family:"DM Serif Display";src:url(./fonts/display.woff2);font-display:swap}
+body main h1,body main h2{font-family:"DM Serif Display",Georgia,serif}
+body main em{font-family:"Instrument Serif",Georgia,serif}
+.skip-link{position:fixed;left:1rem;top:1rem;z-index:1000;padding:1rem;background:var(--paper,#fff);color:var(--ink,#111);transform:translateY(-200%)}
+.skip-link:focus{transform:none}
+@media(max-width:767px){button,a{min-height:24px;min-width:24px}}

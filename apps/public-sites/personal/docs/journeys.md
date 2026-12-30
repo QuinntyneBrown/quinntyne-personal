@@ -1,0 +1,8 @@
+| ID | Name | Description | Completion % | Effort (days) |
+| --- | --- | --- | --- | --- |
+| J48 | Explore the personal website | Discover Quinntyne’s work and choose a section to explore. | 100% | 0 |
+| J49 | Read Quinntyne’s biography | Learn about Quinntyne’s professional background on the personal site. | 100% | 0 |
+| J50 | Explore open-source projects | Compare projects, inspect details and follow links to GitHub. | 100% | 0 |
+| J51 | Explore consulting services | Review available services and start a topic-specific enquiry. | 100% | 0 |
+| J52 | View the photography showcase | Browse featured photographs on the personal site. | 100% | 0 |
+| J53 | Contact Quinntyne | Open a prefilled email or copy the contact address. | 100% | 0 |

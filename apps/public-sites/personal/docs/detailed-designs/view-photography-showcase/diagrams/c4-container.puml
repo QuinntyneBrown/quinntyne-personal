@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — View photography showcase
+
+Person(visitor, "Public visitor", "Inspects three showcase photographs across XS-XL viewports in light or dark theme")
+
+System_Boundary(personalSite, "Personal Public Website (Static Client-Only)") {
+  Container(webApp, "Personal Website Static App", "HTML, CSS, TypeScript (Proposed)", "Renders 0Photography fixed-aspect thumbnails, cyclic modal viewer, and focus management within 100 ms locally")
+  Container(staticBundle, "Prebuilt Static Asset Bundle", "Static HTML, CSS tokens, JS, WebP/JPEG derivatives", "Immutable public files containing three curated showcase images with explicit dimensions and alt text")
+}
+
+System_Ext(staticHost, "Public Static Web Host / CDN", "Serves read-only static assets over HTTPS without workspace APIs")
+System_Ext(portfolioSite, "Public Photography Portfolio", "Standalone static portfolio (h4TRcp6wwoWg5vNibS1813)")
+
+Rel(visitor, webApp, "Opens modal, cycles Previous/Next, and dismisses via Close or Escape in", "Pointer / Keyboard")
+Rel(webApp, staticHost, "Loads static app and three showcase derivative images from", "HTTPS GET")
+Rel(staticHost, staticBundle, "Reads immutable public files from", "Static storage")
+Rel(webApp, portfolioSite, "Links browser outward to photography portfolio on", "HTTPS")
+@enduml

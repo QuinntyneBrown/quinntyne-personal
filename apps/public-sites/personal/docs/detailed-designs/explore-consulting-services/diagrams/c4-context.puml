@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Explore consulting services
+
+Person(visitor, "Prospective client / visitor", "Reviews consulting services on 0Consulting and navigates to 0Source or topic-linked 0Contact")
+System(personalSite, "Personal Public Website", "Static client-only website (sAqBkJNBPaXGaqf4D76iVT) serving 0Consulting, 0Source, and 0Contact with zero workspace backend")
+System_Ext(staticHost, "Public Static Web Host / CDN", "Serves immutable prebuilt HTML, CSS, JS, and static consulting copy over HTTPS")
+
+Rel(visitor, personalSite, "Reads consulting services and follows links to 0Source and 0Contact in", "Browser / Pointer & Keyboard")
+Rel(personalSite, staticHost, "Loads static bundle and consulting copy from", "HTTPS GET")
+@enduml

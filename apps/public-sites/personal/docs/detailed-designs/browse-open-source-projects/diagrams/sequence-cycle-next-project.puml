@@ -1,0 +1,46 @@
+@startuml
+title UML sequence behaviour — Cyclically advance to next project on 0Project
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "ProjectDetailPage" as detailPage
+end box
+box "Frontend — Client State and Policy" #ECFDF3
+  participant "ProjectCatalogNavigator" as nav
+  participant "StaticProjectCatalogStore" as store
+  participant "ExternalLinkPolicy" as policy
+end box
+
+visitor -> detailPage : Activate Next control on 0Project (current index i of N >= 1)
+detailPage -> nav : advanceNextCyclic() (L2-043)
+nav -> store : loadCatalog()
+store --> nav : OrderedProjectCatalog (length N)
+
+alt Interior position (1 <= i < N)
+  nav -> nav : Compute nextPosition = i + 1 (L2-043)
+else Final project position (i == N, including N == 1)
+  nav -> nav : Wrap cyclically to nextPosition = 1 (L2-043)
+end
+
+nav -> store : getAtPosition(nextPosition)
+store --> nav : Target OpenSourceProject
+nav --> detailPage : Updated active OpenSourceProject (<= 100 ms, zero network calls) (L2-043, L2-047)
+detailPage -> policy : validateGitHubLink(project.githubUrl, opensNewContext) (L2-043)
+policy --> detailPage : ValidatedExternalLink (https://)
+detailPage --> visitor : Display next project's steps/details and keyboard-focusable https:// GitHub link (L2-043, L2-047)
+@enduml

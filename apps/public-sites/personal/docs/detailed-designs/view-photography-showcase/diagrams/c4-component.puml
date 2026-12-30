@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — View photography showcase
+
+Person(visitor, "Public visitor", "Interacts with showcase thumbnails, modal controls, portfolio link, and session contact link")
+
+Container_Boundary(webApp, "Personal Website Static App") {
+  Component(photoPage, "PersonalPhotographyPage", "Proposed UI View (0Photography)", "Renders 3 fixed-aspect thumbnails with alt text, portfolio link, and session contact link")
+  Component(modalView, "ShowcaseModalDialog", "Proposed Modal Component", "Displays active image k (1..3) with Previous, Next, and Close controls and zero layout shift")
+  Component(modalCtrl, "ShowcaseModalController", "Proposed Client Controller", "Manages Closed/Open state and cyclic slide transitions (3->1, 1->3) <= 100 ms locally")
+  Component(focusMgr, "ModalFocusManager", "Proposed Accessibility Helper", "Handles Escape dismissal, trigger focus restoration, and Tab/Shift+Tab focus trap (proposed policy)")
+  Component(store, "StaticShowcaseStore", "Proposed Static Data Module", "Supplies immutable 3-photo ShowcaseTriad and target links")
+  Component(contactView, "PersonalContactPage", "Proposed UI View (0Contact)", "Local session contact destination")
+}
+
+System_Ext(portfolioSite, "Public Photography Portfolio", "Standalone static site (h4TRcp6wwoWg5vNibS1813)")
+
+Rel(visitor, photoPage, "Activates image 1, 2, or 3, portfolio link, or session contact link")
+Rel(visitor, modalView, "Activates Previous, Next, Close, Escape, or Tab/Shift+Tab in")
+Rel(photoPage, store, "Reads ShowcaseTriad and links from")
+Rel(photoPage, modalCtrl, "Calls open(k, triggerId) on")
+Rel(photoPage, contactView, "Routes locally for session contact to")
+Rel(photoPage, portfolioSite, "Links externally to", "HTTPS")
+Rel(modalCtrl, modalView, "Updates open state and active ShowcasePhoto on")
+Rel(modalCtrl, focusMgr, "Coordinates initial focus, focus trap, and trigger restoration with")
+Rel(modalView, modalCtrl, "Dispatches previous(), next(), and dismiss() to")
+@enduml

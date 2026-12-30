@@ -1,0 +1,88 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Initiate personal contact
+
+enum ContactTopic <<proposed>> {
+  HelloQuinntyne
+  SoftwareConsulting
+  Photography
+}
+
+enum CopyFeedbackState <<proposed>> {
+  Idle
+  Copied
+  Selected
+}
+
+enum CopyOutcome <<proposed>> {
+  ClipboardWritten
+  ClipboardUnavailableOrRejected
+}
+
+class ContactTopicLink <<proposed>> {
+  +topic: ContactTopic
+  +label: string
+  +rawSubject: string
+  +mailtoHref: string
+}
+
+class ContactConfig <<proposed>> {
+  +screenId: string
+  +emailAddress: string
+  +topicLinks: ContactTopicLink[3]
+}
+
+class StaticContactStore <<proposed>> {
+  +getConfig(): ContactConfig
+}
+
+class MailtoUriBuilder <<proposed>> {
+  +build(emailAddress: string, rawSubject: string): string
+  +encodeSubject(rawSubject: string): string
+}
+
+class ClipboardAdapter <<proposed>> {
+  +writeText(text: string): Promise<CopyOutcome>
+}
+
+class DomSelectionFallback <<proposed>> {
+  +selectElementText(elementId: string): boolean
+}
+
+class EmailCopyController <<proposed>> {
+  +state: CopyFeedbackState
+  +buttonLabel: string
+  +resetDelayMs: number
+  +pendingTimerId: number | null
+  +copyEmail(emailAddress: string, elementId: string): Promise<CopyFeedbackState>
+  +scheduleResetTimer(): void
+  +cancelPendingTimer(): void
+}
+
+class PersonalContactPage <<proposed>> {
+  +screenId: string
+  +renderContact(config: ContactConfig): void
+  +updateCopyLabel(label: string): void
+  +onCopyClick(): void
+}
+
+PersonalContactPage ..> StaticContactStore : reads config
+PersonalContactPage ..> MailtoUriBuilder : formats links
+PersonalContactPage --> EmailCopyController : dispatches Copy
+EmailCopyController --> CopyFeedbackState : tracks
+EmailCopyController --> ClipboardAdapter : writes clipboard
+EmailCopyController --> DomSelectionFallback : selects text on fallback
+ClipboardAdapter ..> CopyOutcome : returns
+StaticContactStore --> ContactConfig : supplies
+ContactConfig "1" *-- "3" ContactTopicLink : contains
+ContactTopicLink --> ContactTopic : identifies
+@enduml

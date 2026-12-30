@@ -1,0 +1,49 @@
+@startuml
+title UML sequence behaviour — Read biography and open selected photographs
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "PersonalAboutPage" as about
+  participant "PersonalPhotographyView" as photo
+end box
+box "Frontend — Client State and Navigation" #ECFDF3
+  participant "StaticBiographyStore" as store
+  participant "BiographyNavigationController" as nav
+end box
+box "Browser — Navigation & External Portfolio" #FFF4E5
+  participant "Browser Navigation" as browser
+end box
+
+visitor -> about : Open 0About screen
+about -> store : getDocument()
+store --> about : BiographyDocument and PhotographyDestination (static bundle)
+about -> about : Render readable biography across XS-XL in light/dark theme (L2-041, L2-047)
+about --> visitor : Display biography and keyboard-focusable selected-photographs link (L2-041, L2-047)
+
+visitor -> about : Activate selected-photographs link via pointer or Enter
+about -> nav : openSelectedPhotographs(dest) (L2-041)
+alt Target is local 0Photography showcase
+  nav -> nav : Transition to NavigatingLocal (<= 100 ms, zero network calls) (L2-041, L2-047)
+  nav --> photo : Mount 0Photography view
+  photo --> visitor : Display selected photographs showcase without error (L2-041)
+else Target is standalone photography portfolio (h4TRcp6wwoWg5vNibS1813)
+  nav -> nav : validateHttpsUrl(dest.href) (L2-041, L2-047)
+  nav -> browser : Navigate to validated HTTPS portfolio URL
+  browser --> visitor : Load photography portfolio screen without error (L2-041)
+end
+@enduml

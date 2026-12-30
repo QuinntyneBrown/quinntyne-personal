@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Initiate personal contact
+
+Person(visitor, "Public visitor", "Starts email contact or copies email address on 0Contact across XS-XL viewports")
+
+System_Boundary(personalSite, "Personal Public Website (Static Client-Only)") {
+  Container(webApp, "Personal Website Static App", "HTML, CSS, TypeScript (Proposed)", "Renders 0Contact mailto: links and Copy button with Clipboard API, DOM selection fallback, and 2500 ms timer")
+  Container(staticBundle, "Prebuilt Static Asset Bundle", "Static HTML, CSS tokens, JS", "Immutable public files holding static contact address and three approved topics with zero backend endpoints")
+}
+
+System_Ext(staticHost, "Public Static Web Host / CDN", "Serves immutable static bundle over HTTPS without form handlers or storage")
+System_Ext(mailClient, "Visitor Email Client", "User-configured mail application invoked via mailto:")
+
+Rel(visitor, webApp, "Clicks topic mailto: link or Copy button in", "Pointer / Keyboard")
+Rel(webApp, staticHost, "Loads static 0Contact files once from", "HTTPS GET")
+Rel(staticHost, staticBundle, "Serves read-only build files from", "Static storage")
+Rel(webApp, mailClient, "Hands encoded mailto: URI to OS handler on user click", "mailto:")
+@enduml

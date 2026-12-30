@@ -1,0 +1,54 @@
+@startuml
+title UML sequence behaviour — Showcase image decode failure, invalid index and trigger focus fallback
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "PersonalPhotographyPage" as page
+  participant "ShowcaseModalDialog" as modal
+end box
+box "Frontend — Client State and Accessibility" #ECFDF3
+  participant "ShowcaseModalController" as ctrl
+  participant "ModalFocusManager" as focus
+  participant "StaticShowcaseStore" as store
+end box
+box "Browser — Web Platform APIs" #FFF4E5
+  participant "DOM Image & Focus" as dom
+end box
+
+alt Static image asset fails to load or decode
+  dom -> modal : Emit image error event for active slide k
+  modal -> modal : Set loadStatus = DecodeFailed and keep fixed aspect-ratio box (CLS = 0) (L2-047)
+  modal -> modal : renderDecodeFallback(photo k) exposing non-empty altText (L2-045, L2-047)
+  modal --> visitor : Display descriptive alt fallback with Previous, Next, and Close operable
+else Out-of-range slide index requested (k not in {1, 2, 3})
+  page -> ctrl : open(invalidIndex, triggerControlId)
+  ctrl -> store : getBySlideIndex(invalidIndex)
+  store --> ctrl : null
+  ctrl -> ctrl : Remain in Closed state without uncaught exception (L2-045, L2-047)
+  ctrl --> page : No modal opened
+  page --> visitor : Keep 0Photography showcase grid interactive
+else Recorded trigger element detached before dismissal
+  visitor -> modal : Press Escape to close modal
+  modal -> ctrl : dismiss()
+  ctrl -> focus : restoreTriggerFocus() (L2-045)
+  focus -> dom : Lookup triggerControlId in DOM
+  dom --> focus : null (detached)
+  focus -> dom : Move focus to 0Photography primary showcase landmark (L2-045, L2-047)
+  dom --> visitor : Focus safely restored inside 0Photography
+end
+@enduml

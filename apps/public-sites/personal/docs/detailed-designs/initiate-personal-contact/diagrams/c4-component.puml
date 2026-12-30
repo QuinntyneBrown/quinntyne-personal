@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Initiate personal contact
+
+Person(visitor, "Public visitor", "Uses 0Contact mailto: links and Copy button")
+
+Container_Boundary(webApp, "Personal Website Static App") {
+  Component(contactPage, "PersonalContactPage", "Proposed UI View (0Contact)", "Renders visible email address, 3 topic mailto: links, and Copy button with feedback label")
+  Component(uriBuilder, "MailtoUriBuilder", "Proposed Pure Helper", "Builds strictly percent-encoded mailto: URIs for Hello, Quinntyne, Software consulting, and Photography")
+  Component(copyCtrl, "EmailCopyController", "Proposed Client Controller", "Manages Copy/Copied/Selected state machine and replaceable 2500 ms reset timer")
+  Component(clipboard, "ClipboardAdapter", "Proposed Browser Wrapper", "Wraps navigator.clipboard.writeText with structured success/failure outcome")
+  Component(selection, "DomSelectionFallback", "Proposed Browser Wrapper", "Programmatically selects visible email DOM text when Clipboard API is unavailable or rejects")
+  Component(store, "StaticContactStore", "Proposed Static Data Module", "Supplies immutable ContactConfig with zero browser storage or workspace API calls")
+}
+
+System_Ext(mailClient, "Visitor Email Client", "Local OS mail application")
+
+Rel(visitor, contactPage, "Activates mailto: topic link or Copy button")
+Rel(contactPage, store, "Reads ContactConfig from")
+Rel(contactPage, uriBuilder, "Generates encoded mailto: href attributes with")
+Rel(contactPage, copyCtrl, "Dispatches Copy activation to")
+Rel(copyCtrl, clipboard, "Attempts clipboard write via")
+Rel(copyCtrl, selection, "Falls back to DOM text selection via")
+Rel(contactPage, mailClient, "Invokes local email app on user click via", "mailto: URI")
+@enduml

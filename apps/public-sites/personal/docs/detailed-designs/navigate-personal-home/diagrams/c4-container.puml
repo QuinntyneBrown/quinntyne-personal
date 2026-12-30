@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Navigate personal home
+
+Person(visitor, "Public visitor", "Navigates 0Home in light or dark theme across XS-XL viewports")
+
+System_Boundary(personalSite, "Personal Public Website (Static Client-Only)") {
+  Container(webApp, "Personal Website Static App", "HTML, CSS, TypeScript (Proposed)", "Renders 0Home, enforces responsive layout and WCAG AA tokens, and routes locally within 100 ms")
+  Container(staticBundle, "Prebuilt Static Asset Bundle", "Static HTML, CSS tokens, JS, WOFF2", "Read-only build output containing introduction copy, route manifest, and theme tokens with zero workspace APIs")
+}
+
+System_Ext(staticHost, "Public Static Web Host / CDN", "Serves static bundle files over HTTPS without server-side application logic")
+
+Rel(visitor, webApp, "Views introduction and activates work-area links in", "Pointer / Tab / Enter")
+Rel(webApp, staticHost, "Fetches static bundle once on initial load", "HTTPS GET")
+Rel(staticHost, staticBundle, "Serves immutable files from", "Read-only static storage")
+@enduml

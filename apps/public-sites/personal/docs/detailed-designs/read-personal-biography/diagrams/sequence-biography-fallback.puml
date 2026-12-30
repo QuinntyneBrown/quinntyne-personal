@@ -1,0 +1,51 @@
+@startuml
+title UML sequence behaviour — Biography target fallback, missing content and reduced motion
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "PersonalAboutPage" as about
+  participant "PersonalPhotographyView" as photo
+end box
+box "Frontend — Client State and Navigation" #ECFDF3
+  participant "StaticBiographyStore" as store
+  participant "BiographyNavigationController" as nav
+end box
+box "Browser — Web Platform APIs" #FFF4E5
+  participant "MediaQuery & DOM" as browser
+end box
+
+alt External photography portfolio URL is malformed or non-HTTPS
+  visitor -> about : Activate selected-photographs link
+  about -> nav : openSelectedPhotographs(dest)
+  nav -> nav : validateHttpsUrl(dest.href) returns false (L2-047)
+  nav -> nav : Transition to TargetFallback and select fallbackLocalPath (0Photography) (L2-041)
+  nav --> photo : Mount local 0Photography showcase (<= 100 ms)
+  photo --> visitor : Display local showcase cleanly without broken link error (L2-041)
+else Static biography document unavailable in bundle
+  visitor -> about : Open 0About screen
+  about -> store : getDocument()
+  store --> about : null
+  about -> about : Transition to ContentUnavailable keeping site navigation operable (L2-047)
+  about --> visitor : Render static fallback notice with zero workspace API calls
+else Reduced motion preference enabled [Proposed production policy]
+  browser -> nav : prefers-reduced-motion: reduce detected
+  nav -> nav : applyReducedMotionBudget(true) caps transitions <= 10 ms (L2-047)
+  nav --> about : Instant transition applied for 0About navigation
+  about --> visitor : Switch screens without non-essential motion
+end
+@enduml

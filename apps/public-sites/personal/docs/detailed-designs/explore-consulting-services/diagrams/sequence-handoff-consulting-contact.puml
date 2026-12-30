@@ -1,0 +1,37 @@
+@startuml
+title UML sequence behaviour — Hand off Software consulting topic from 0Consulting to 0Contact
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Prospective client / visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "ConsultingServicesPage" as consulting
+  participant "PersonalContactPage" as contact
+end box
+box "Frontend — Client State and Handoff" #ECFDF3
+  participant "ConsultingHandoffController" as handoff
+  participant "ContactTopicResolver" as resolver
+end box
+
+visitor -> consulting : Activate consulting contact link via pointer or Enter
+consulting -> handoff : navigateToConsultingContact() (L2-044)
+handoff -> handoff : Build ContactTopicHandoff(SoftwareConsulting, "Software consulting") with zero storage writes (L2-044, L2-047)
+handoff -> resolver : resolveTopic("SoftwareConsulting")
+resolver --> handoff : ContactTopicKey.SoftwareConsulting
+handoff -> resolver : prepareReadyOption(SoftwareConsulting)
+resolver --> contact : Highlight and ready Software consulting contact option on 0Contact (<= 100 ms) (L2-044, L2-047)
+contact --> visitor : Display 0Contact with Software consulting topic ready and zero network requests (L2-044, L2-047)
+@enduml

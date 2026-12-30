@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Read personal biography
+
+Person(visitor, "Public visitor", "Reads biography across XS-XL viewports in light or dark theme")
+
+System_Boundary(personalSite, "Personal Public Website (Static Client-Only)") {
+  Container(webApp, "Personal Website Static App", "HTML, CSS, TypeScript (Proposed)", "Renders 0About editorial copy and resolves navigation to 0Photography or portfolio")
+  Container(staticBundle, "Prebuilt Static Asset Bundle", "Static HTML, CSS tokens, JS", "Immutable build output holding biography copy, typography tokens, and route definitions")
+}
+
+System_Ext(staticHost, "Public Static Web Host / CDN", "Serves static bundle files over HTTPS without backend logic")
+System_Ext(portfolioSite, "Public Photography Portfolio", "Standalone static site (h4TRcp6wwoWg5vNibS1813)")
+
+Rel(visitor, webApp, "Reads biography and activates selected-photographs link in", "Pointer / Tab / Enter")
+Rel(webApp, staticHost, "Loads static HTML and CSS tokens from", "HTTPS GET")
+Rel(staticHost, staticBundle, "Reads immutable files from", "Static storage")
+Rel(webApp, portfolioSite, "Navigates browser to external portfolio when configured", "HTTPS")
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Initiate personal contact
+
+Person(visitor, "Public visitor", "Activates topic-prefilled mailto: links or copies Quinntyne's email address on 0Contact")
+System(personalSite, "Personal Public Website", "Static client-only website (sAqBkJNBPaXGaqf4D76iVT) serving 0Contact with zero server storage and zero workspace backend")
+System_Ext(staticHost, "Public Static Web Host / CDN", "Serves prebuilt read-only HTML, CSS, JS, and static contact configuration over HTTPS")
+System_Ext(mailClient, "Visitor Email Client", "Local operating system or browser mail handler launched solely by user-initiated mailto: links")
+
+Rel(visitor, personalSite, "Activates topic mailto: links or Copy button on 0Contact in", "Browser / Pointer & Keyboard")
+Rel(personalSite, staticHost, "Loads static 0Contact bundle once from", "HTTPS GET")
+Rel(personalSite, mailClient, "Opens prefilled email draft via user gesture using", "mailto: URI")
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Read personal biography
+
+Person(visitor, "Public visitor", "Reads Quinntyne's biography on 0About and follows the link to selected photographs")
+System(personalSite, "Personal Public Website", "Static client-only personal website (sAqBkJNBPaXGaqf4D76iVT) serving 0About and 0Photography with zero workspace backend")
+System_Ext(staticHost, "Public Static Web Host / CDN", "Delivers prebuilt read-only HTML, CSS, JS, and font assets over HTTPS")
+System_Ext(portfolioSite, "Public Photography Portfolio", "Standalone static photography portfolio (h4TRcp6wwoWg5vNibS1813) reachable from 0About")
+
+Rel(visitor, personalSite, "Reads 0About biography and activates selected-photographs link in", "Browser / Pointer & Keyboard")
+Rel(personalSite, staticHost, "Loads static biography page and tokens from", "HTTPS GET")
+Rel(personalSite, portfolioSite, "Links visitor to external photography portfolio when configured", "HTTPS Navigation")
+@enduml

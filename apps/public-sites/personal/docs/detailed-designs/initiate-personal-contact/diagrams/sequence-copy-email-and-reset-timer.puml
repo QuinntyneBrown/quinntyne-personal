@@ -1,0 +1,61 @@
+@startuml
+title UML sequence behaviour — Copy email via Clipboard API with replaceable 2500 ms timer
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "PersonalContactPage" as page
+end box
+box "Frontend — Client Contact State" #ECFDF3
+  participant "EmailCopyController" as ctrl
+  participant "ClipboardAdapter" as clip
+end box
+box "Browser — Web Platform APIs" #FFF4E5
+  participant "Clipboard & Timer APIs" as browser
+end box
+
+visitor -> page : Activate Copy button (label = "Copy")
+page -> ctrl : copyEmail(emailAddress, emailElementId) (L2-046)
+ctrl -> clip : writeText(emailAddress)
+clip -> browser : navigator.clipboard.writeText(emailAddress)
+browser --> clip : Promise resolved
+clip --> ctrl : CopyOutcome.ClipboardWritten
+ctrl -> ctrl : cancelPendingTimer() and transition Idle -> Copied (zero storage/network writes) (L2-046, L2-047)
+ctrl -> browser : setTimeout(resetToCopy, 2500 ms) (L2-046)
+browser --> ctrl : timerId_1
+ctrl --> page : updateCopyLabel("Copied") (<= 100 ms locally) (L2-046, L2-047)
+page --> visitor : Button displays "Copied"
+
+opt Visitor activates Copy again before 2500 ms elapses
+  visitor -> page : Activate Copy button a second time
+  page -> ctrl : copyEmail(emailAddress, emailElementId) (L2-046)
+  ctrl -> clip : writeText(emailAddress)
+  clip -> browser : navigator.clipboard.writeText(emailAddress)
+  browser --> clip : Promise resolved
+  clip --> ctrl : CopyOutcome.ClipboardWritten
+  ctrl -> browser : clearTimeout(timerId_1) (L2-046)
+  ctrl -> browser : setTimeout(resetToCopy, 2500 ms) replacing prior timer (L2-046)
+  browser --> ctrl : timerId_2
+  ctrl --> page : Keep label "Copied" for full 2500 ms from latest activation (L2-046)
+  page --> visitor : Button remains "Copied"
+end
+
+browser -> ctrl : Active timer expires after 2500 ms
+ctrl -> ctrl : Transition Copied -> Idle (pendingTimerId = null) (L2-046)
+ctrl --> page : updateCopyLabel("Copy")
+page --> visitor : Button label resets to "Copy" (L2-046)
+@enduml

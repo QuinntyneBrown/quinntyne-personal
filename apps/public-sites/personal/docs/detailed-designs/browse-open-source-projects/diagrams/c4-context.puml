@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Browse open-source projects
+
+Person(visitor, "Public visitor", "Inspects open-source project listings on 0Source, reads details on 0Project, and visits GitHub repositories")
+System(personalSite, "Personal Public Website", "Static client-only website (sAqBkJNBPaXGaqf4D76iVT) serving 0Source and 0Project with zero workspace backend")
+System_Ext(staticHost, "Public Static Web Host / CDN", "Serves prebuilt HTML, CSS, JS, and curated static project catalog over HTTPS")
+System_Ext(github, "GitHub", "External code hosting platform reachable via validated https:// repository links")
+
+Rel(visitor, personalSite, "Lists projects on 0Source and cycles through details on 0Project in", "Browser / Pointer & Keyboard")
+Rel(personalSite, staticHost, "Loads static site bundle and project catalog from", "HTTPS GET")
+Rel(visitor, github, "Opens external repository pages via validated links from 0Source and 0Project", "HTTPS")
+@enduml

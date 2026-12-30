@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Navigate personal home
+
+Person(visitor, "Public visitor", "Reads Quinntyne's introduction and navigates to work areas on 0Home")
+System(personalSite, "Personal Public Website", "Static client-only website (sAqBkJNBPaXGaqf4D76iVT) presenting 0Home through 0Contact with zero workspace backend")
+System_Ext(staticHost, "Public Static Web Host / CDN", "Serves prebuilt read-only HTML, CSS, JS, and font files over HTTPS")
+
+Rel(visitor, personalSite, "Views 0Home and activates work-area links using", "Browser / Pointer & Keyboard")
+Rel(personalSite, staticHost, "Loads initial prebuilt static bundle from", "HTTPS GET")
+@enduml

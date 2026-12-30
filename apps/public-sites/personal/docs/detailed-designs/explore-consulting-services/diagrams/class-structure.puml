@@ -1,0 +1,81 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Explore consulting services
+
+enum ContactTopicKey <<proposed>> {
+  HelloQuinntyne
+  SoftwareConsulting
+  Photography
+}
+
+enum ConsultingRouteState <<proposed>> {
+  Rendered
+  NavigatingToSource
+  NavigatingToContact
+  TopicFallback
+  ContentUnavailable
+}
+
+class ConsultingOffering <<proposed>> {
+  +id: string
+  +title: string
+  +summary: string
+  +deliverables: string[]
+}
+
+class ConsultingDocument <<proposed>> {
+  +screenId: string
+  +heading: string
+  +leadCopy: string
+  +offerings: ConsultingOffering[]
+  +openSourceRoute: string
+  +contactRoute: string
+}
+
+class ContactTopicHandoff <<proposed>> {
+  +topicKey: ContactTopicKey
+  +subjectText: string
+  +targetRoute: string
+}
+
+class StaticConsultingStore <<proposed>> {
+  +getDocument(): ConsultingDocument | null
+}
+
+class ConsultingHandoffController <<proposed>> {
+  +state: ConsultingRouteState
+  +navigateToOpenSource(): ConsultingRouteState
+  +navigateToConsultingContact(): ContactTopicHandoff
+}
+
+class ContactTopicResolver <<proposed>> {
+  +resolveTopic(rawTopic: string | null): ContactTopicKey | null
+  +prepareReadyOption(topic: ContactTopicKey | null): string
+}
+
+class ConsultingServicesPage <<proposed>> {
+  +screenId: string
+  +renderOfferings(doc: ConsultingDocument): void
+  +onOpenSourceClick(): void
+  +onConsultingContactClick(): void
+}
+
+ConsultingServicesPage ..> StaticConsultingStore : loads from
+ConsultingServicesPage --> ConsultingHandoffController : delegates handoff
+ConsultingHandoffController --> ConsultingRouteState : tracks
+ConsultingHandoffController ..> ContactTopicHandoff : creates
+ConsultingHandoffController ..> ContactTopicResolver : hands off to
+ContactTopicHandoff --> ContactTopicKey : specifies
+ContactTopicResolver ..> ContactTopicKey : validates
+StaticConsultingStore --> ConsultingDocument : supplies
+ConsultingDocument "1" *-- "1..*" ConsultingOffering : contains
+@enduml

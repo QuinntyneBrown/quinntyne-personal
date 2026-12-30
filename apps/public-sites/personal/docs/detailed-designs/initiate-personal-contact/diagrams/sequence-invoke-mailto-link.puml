@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Invoke topic-prefilled mailto: link on 0Contact
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "PersonalContactPage" as page
+end box
+box "Frontend — Client Contact Logic" #ECFDF3
+  participant "StaticContactStore" as store
+  participant "MailtoUriBuilder" as builder
+end box
+box "Browser — OS Protocol Handler" #FFF4E5
+  participant "OS Mail Handler" as mail
+end box
+
+visitor -> page : Open 0Contact screen
+page -> store : getConfig()
+store --> page : ContactConfig (emailAddress and 3 topics from static bundle)
+loop Each approved topic ("Hello, Quinntyne", "Software consulting", "Photography")
+  page -> builder : build(emailAddress, rawSubject) (L2-046)
+  builder -> builder : Percent-encode subject strictly without header injection (L2-046)
+  builder --> page : Encoded mailto: URI
+end
+page --> visitor : Display visible email, 3 encoded mailto: links, and Copy button across XS-XL (L2-046, L2-047)
+
+visitor -> page : Activate one topic mailto: link via pointer or Enter
+page -> mail : Hand user-initiated mailto: URI to OS handler (zero storage writes, zero HTTP requests) (L2-046, L2-047)
+alt Default email client configured
+  mail --> visitor : Open local email composer prefilled with exact topic subject (L2-046)
+else No OS mail client configured
+  mail --> visitor : No mail client launched; visible email address and Copy button remain usable (L2-046)
+end
+@enduml

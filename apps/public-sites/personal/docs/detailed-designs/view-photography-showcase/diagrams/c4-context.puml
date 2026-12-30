@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — View photography showcase
+
+Person(visitor, "Public visitor", "Browses the three-image showcase on 0Photography, opens the modal viewer, and follows portfolio or session contact links")
+System(personalSite, "Personal Public Website", "Static client-only website (sAqBkJNBPaXGaqf4D76iVT) serving 0Photography and 0Contact with zero workspace backend")
+System_Ext(staticHost, "Public Static Web Host / CDN", "Serves prebuilt HTML, CSS, JS, and curated web-derivative showcase images over HTTPS")
+System_Ext(portfolioSite, "Public Photography Portfolio", "Standalone static photography portfolio (h4TRcp6wwoWg5vNibS1813) linked from 0Photography")
+
+Rel(visitor, personalSite, "Views showcase triad, cycles modal viewer, and clicks session contact link in", "Browser / Pointer & Keyboard")
+Rel(personalSite, staticHost, "Loads static bundle and three showcase derivative images from", "HTTPS GET")
+Rel(visitor, portfolioSite, "Follows portfolio link from 0Photography to", "HTTPS")
+@enduml

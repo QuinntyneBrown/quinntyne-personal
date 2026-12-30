@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Read personal biography
+
+enum PhotographyTargetKind <<proposed>> {
+  LocalShowcase
+  ExternalPortfolio
+}
+
+enum BiographyViewState <<proposed>> {
+  Loaded
+  NavigatingLocal
+  NavigatingPortfolio
+  TargetFallback
+  ContentUnavailable
+}
+
+class PhotographyDestination <<proposed>> {
+  +targetKind: PhotographyTargetKind
+  +label: string
+  +href: string
+  +fallbackLocalPath: string
+}
+
+class BiographyDocument <<proposed>> {
+  +screenId: string
+  +heading: string
+  +paragraphs: string[]
+  +portraitAlt: string
+  +selectedPhotographs: PhotographyDestination
+}
+
+class StaticBiographyStore <<proposed>> {
+  +getDocument(): BiographyDocument | null
+}
+
+class BiographyNavigationController <<proposed>> {
+  +state: BiographyViewState
+  +validateHttpsUrl(url: string): boolean
+  +openSelectedPhotographs(dest: PhotographyDestination): BiographyViewState
+  +applyReducedMotionBudget(reduced: boolean): number
+}
+
+class PersonalAboutPage <<proposed>> {
+  +screenId: string
+  +renderBiography(doc: BiographyDocument): void
+  +renderContentUnavailable(): void
+  +onSelectPhotographs(): void
+}
+
+PersonalAboutPage ..> StaticBiographyStore : loads from
+PersonalAboutPage --> BiographyNavigationController : delegates navigation
+BiographyNavigationController --> BiographyViewState : tracks
+BiographyNavigationController ..> PhotographyDestination : validates
+StaticBiographyStore --> BiographyDocument : supplies
+BiographyDocument *-- PhotographyDestination : contains
+PhotographyDestination --> PhotographyTargetKind : classifies
+@enduml

@@ -1,0 +1,12 @@
+{
+  "app": "personal",
+  "pages": [
+    "pages/home.html",
+    "pages/about.html",
+    "pages/source.html",
+    "pages/project.html",
+    "pages/consulting.html",
+    "pages/photo.html",
+    "pages/contact.html"
+  ]
+}

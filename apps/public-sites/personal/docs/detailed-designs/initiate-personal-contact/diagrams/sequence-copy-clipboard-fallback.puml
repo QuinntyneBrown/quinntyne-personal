@@ -1,0 +1,61 @@
+@startuml
+title UML sequence behaviour — Copy email fallback to DOM text selection when Clipboard API fails
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "PersonalContactPage" as page
+end box
+box "Frontend — Client Contact State" #ECFDF3
+  participant "EmailCopyController" as ctrl
+  participant "ClipboardAdapter" as clip
+  participant "DomSelectionFallback" as sel
+end box
+box "Browser — Web Platform APIs" #FFF4E5
+  participant "Clipboard, Selection & Timer APIs" as browser
+end box
+
+visitor -> page : Activate Copy button (label = "Copy")
+page -> ctrl : copyEmail(emailAddress, emailElementId) (L2-046)
+ctrl -> clip : writeText(emailAddress)
+clip -> browser : Check navigator.clipboard or call writeText()
+browser --> clip : Unavailable or Promise rejected
+clip --> ctrl : CopyOutcome.ClipboardUnavailableOrRejected
+
+ctrl -> sel : selectElementText(emailElementId) (L2-046)
+sel -> browser : Create DOM Range and apply window.getSelection()
+
+alt DOM text selection succeeds
+  browser --> sel : Visible email text selected in DOM
+  sel --> ctrl : true
+  ctrl -> ctrl : cancelPendingTimer() and transition -> Selected (zero storage/network writes) (L2-046, L2-047)
+  ctrl -> browser : setTimeout(resetToCopy, 2500 ms) (L2-046)
+  browser --> ctrl : timerId
+  ctrl --> page : updateCopyLabel("Selected") (<= 100 ms locally) (L2-046, L2-047)
+  page --> visitor : Email text highlighted and button displays "Selected" (L2-046)
+  browser -> ctrl : Timer expires after 2500 ms
+  ctrl -> ctrl : Transition Selected -> Idle (L2-046)
+  ctrl --> page : updateCopyLabel("Copy")
+  page --> visitor : Button label resets to "Copy" (L2-046)
+else Programmatic DOM selection also fails
+  browser --> sel : Selection API unavailable or blocked
+  sel --> ctrl : false
+  ctrl -> ctrl : Remain in Idle without uncaught exception or storage writes (L2-046, L2-047)
+  ctrl --> page : Keep label "Copy" with visible email manually selectable
+  page --> visitor : Visible email address remains readable and manually copyable
+end
+@enduml

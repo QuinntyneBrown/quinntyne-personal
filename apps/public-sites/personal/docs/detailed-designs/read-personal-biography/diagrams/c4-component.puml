@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Read personal biography
+
+Person(visitor, "Public visitor", "Reads 0About and navigates to selected photographs")
+
+Container_Boundary(webApp, "Personal Website Static App") {
+  Component(aboutPage, "PersonalAboutPage", "Proposed UI View (0About)", "Displays biography copy within readable XS-XL measure and keyboard-focusable selected-photographs link")
+  Component(navCtrl, "BiographyNavigationController", "Proposed Client Controller", "Validates selected-photographs target, routes locally to 0Photography <= 100 ms, or falls back safely")
+  Component(bioStore, "StaticBiographyStore", "Proposed Static Data Module", "Supplies immutable BiographyDocument and PhotographyDestination from static bundle")
+  Component(photoView, "PersonalPhotographyView", "Proposed UI View (0Photography)", "Local showcase destination when selected photographs resolve within personal site")
+}
+
+System_Ext(portfolioSite, "Public Photography Portfolio", "Standalone static site (h4TRcp6wwoWg5vNibS1813)")
+
+Rel(visitor, aboutPage, "Reads biography and triggers selected-photographs link")
+Rel(aboutPage, bioStore, "Loads BiographyDocument from")
+Rel(aboutPage, navCtrl, "Delegates selected-photographs link activation to")
+Rel(navCtrl, photoView, "Routes locally within 100 ms to")
+Rel(navCtrl, portfolioSite, "Redirects browser to validated HTTPS URL on", "HTTPS")
+@enduml

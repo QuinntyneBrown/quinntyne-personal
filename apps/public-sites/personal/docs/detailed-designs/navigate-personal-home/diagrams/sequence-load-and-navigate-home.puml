@@ -1,0 +1,49 @@
+@startuml
+title UML sequence behaviour — Load 0Home and navigate to a work area
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "PersonalSiteShell" as shell
+  participant "PersonalHomePage" as home
+end box
+box "Frontend — Client State and Routing" #ECFDF3
+  participant "StaticRouteController" as router
+  participant "ThemeAndMotionController" as theme
+  participant "StaticContentManifest" as manifest
+end box
+box "Static Delivery — Public Asset Host" #FFF4E5
+  participant "Static Asset Host" as host
+end box
+
+visitor -> host : Request 0Home static document (HTTPS GET)
+host --> shell : Static HTML, CSS tokens, and JS bundle (zero workspace backend)
+shell -> theme : Resolve initial light/dark theme tokens (L2-040, L2-047)
+theme --> shell : WCAG AA light or dark token set applied
+shell -> home : Mount 0Home within responsive XS-XL layout
+home -> manifest : Read HomeIntroduction and 5 WorkAreaLinks
+manifest --> home : Ordered copy and links (0About, 0Source, 0Consulting, 0Photography, 0Contact)
+home --> visitor : Display 0Home with logical Tab order and visible focus (L2-040, L2-047)
+
+visitor -> home : Activate work-area link via pointer or keyboard Enter
+home -> router : navigateLocal(routePath) (L2-040)
+router -> manifest : findByPath(routePath)
+manifest --> router : Matching target screen definition
+router -> router : Transition route state locally (<= 100 ms, zero network calls) (L2-040, L2-047)
+router --> shell : Render target personal website screen
+shell --> visitor : Present destination screen with zero unrequested network traffic (L2-040, L2-047)
+@enduml

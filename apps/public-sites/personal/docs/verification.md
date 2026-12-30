@@ -1,0 +1,14 @@
+# Personal Public Website verification
+
+Run this application's tests independently with:
+
+```sh
+npm run build -- personal
+node --test apps/public-sites/personal/tests/*.test.js
+```
+
+- Journeys: J48, J49, J50, J51, J52, J53 (see [journeys.md](journeys.md))
+- Specs: [L1](specs/L1.md) · [L2](specs/L2.md)
+- Detailed design: [detailed-designs](detailed-designs/README.md)
+- Mocks: [mocks](mocks/README.md)
+- Build contract: repo-level `docs/public-sites-build.md`

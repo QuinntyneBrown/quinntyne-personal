@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse open-source projects
+
+Person(visitor, "Public visitor", "Reviews open-source listings and cycles through project details")
+
+Container_Boundary(webApp, "Personal Website Static App") {
+  Component(sourcePage, "OpenSourceListPage", "Proposed UI View (0Source)", "Renders each project's purpose, technology stack, validated GitHub link, and link to 0Project")
+  Component(projectPage, "ProjectDetailPage", "Proposed UI View (0Project)", "Renders selected project steps/details, validated GitHub link, and cyclic Next control")
+  Component(navigator, "ProjectCatalogNavigator", "Proposed Client Controller", "Resolves selected project by slug, computes cyclic Next index (1..N wrapping N->1), and handles fallbacks")
+  Component(linkPolicy, "ExternalLinkPolicy", "Proposed Validation Helper", "Enforces https:// scheme and rel='noopener noreferrer' for new browsing contexts (proposed policy)")
+  Component(catalogStore, "StaticProjectCatalogStore", "Proposed Static Data Module", "Exposes immutable OrderedProjectCatalog bundled offline")
+}
+
+System_Ext(github, "GitHub", "External repository host")
+
+Rel(visitor, sourcePage, "Inspects projects and activates a project entry or GitHub link")
+Rel(visitor, projectPage, "Reads project steps and activates Next or GitHub link")
+Rel(sourcePage, catalogStore, "Reads ordered project list from")
+Rel(sourcePage, linkPolicy, "Validates each external GitHub URL with")
+Rel(sourcePage, navigator, "Opens selected project in 0Project via")
+Rel(projectPage, navigator, "Requests active project and cyclic Next transition from")
+Rel(projectPage, linkPolicy, "Validates active project's GitHub URL with")
+Rel(navigator, catalogStore, "Queries projects by slug and 1-based position from")
+Rel(sourcePage, github, "Opens validated repository URL on", "HTTPS")
+Rel(projectPage, github, "Opens validated repository URL on", "HTTPS")
+@enduml

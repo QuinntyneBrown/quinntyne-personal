@@ -1,0 +1,88 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Browse open-source projects
+
+enum CatalogViewState <<proposed>> {
+  Listing
+  DetailActive
+  EmptyCatalog
+  UnknownProjectFallback
+}
+
+enum ExternalLinkStatus <<proposed>> {
+  ValidHttps
+  RejectedUnsafe
+}
+
+class OpenSourceProject <<proposed>> {
+  +slug: string
+  +position: number
+  +name: string
+  +purpose: string
+  +technologyStack: string[]
+  +steps: string[]
+  +githubUrl: string
+}
+
+class OrderedProjectCatalog <<proposed>> {
+  +projects: OpenSourceProject[]
+  +count(): number
+  +getAtPosition(position: number): OpenSourceProject | null
+  +findBySlug(slug: string): OpenSourceProject | null
+}
+
+class ValidatedExternalLink <<proposed>> {
+  +status: ExternalLinkStatus
+  +href: string | null
+  +opensNewContext: boolean
+  +relAttribute: string
+}
+
+class ExternalLinkPolicy <<proposed>> {
+  +validateGitHubLink(rawUrl: string, opensNewContext: boolean): ValidatedExternalLink
+}
+
+class StaticProjectCatalogStore <<proposed>> {
+  +loadCatalog(): OrderedProjectCatalog
+}
+
+class ProjectCatalogNavigator <<proposed>> {
+  +state: CatalogViewState
+  +activePosition: number
+  +openProjectBySlug(slug: string): OpenSourceProject | null
+  +advanceNextCyclic(): OpenSourceProject | null
+}
+
+class OpenSourceListPage <<proposed>> {
+  +screenId: string
+  +renderProjects(catalog: OrderedProjectCatalog): void
+  +onSelectProject(slug: string): void
+}
+
+class ProjectDetailPage <<proposed>> {
+  +screenId: string
+  +renderProject(project: OpenSourceProject, link: ValidatedExternalLink): void
+  +onActivateNext(): void
+}
+
+OpenSourceListPage ..> StaticProjectCatalogStore : loads catalog
+OpenSourceListPage --> ProjectCatalogNavigator : opens detail
+OpenSourceListPage --> ExternalLinkPolicy : validates links
+ProjectDetailPage --> ProjectCatalogNavigator : requests cyclic next
+ProjectDetailPage --> ExternalLinkPolicy : validates GitHub URL
+ProjectCatalogNavigator --> StaticProjectCatalogStore : reads entries
+ProjectCatalogNavigator --> CatalogViewState : tracks
+StaticProjectCatalogStore --> OrderedProjectCatalog : returns
+OrderedProjectCatalog "1" *-- "0..*" OpenSourceProject : orders
+ExternalLinkPolicy ..> ValidatedExternalLink : creates
+ValidatedExternalLink --> ExternalLinkStatus : reports
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Navigate personal home
+
+Person(visitor, "Public visitor", "Browses 0Home and selects work areas")
+
+Container_Boundary(webApp, "Personal Website Static App") {
+  Component(shell, "PersonalSiteShell", "Proposed UI Component", "Provides semantic landmarks, Skip to content, responsive XS-XL bounds, and focus indicators")
+  Component(homePage, "PersonalHomePage", "Proposed UI View (0Home)", "Renders introduction copy and ordered links to 0About, 0Source, 0Consulting, 0Photography, and 0Contact")
+  Component(router, "StaticRouteController", "Proposed Client Controller", "Resolves work-area navigation locally within 100 ms and falls back to 0Home on unknown routes")
+  Component(themeCtrl, "ThemeAndMotionController", "Proposed Client Controller", "Applies light/dark WCAG AA tokens and reduced-motion transition cap (<= 10 ms proposed policy)")
+  Component(manifest, "StaticContentManifest", "Proposed Static Data Module", "Holds prebuilt HomeIntroduction and five WorkAreaLink definitions")
+}
+
+Rel(visitor, shell, "Tabs through landmarks and triggers theme or route controls")
+Rel(shell, homePage, "Hosts and constrains within XS-XL viewport bounds")
+Rel(homePage, manifest, "Reads introduction copy and ordered work-area links from")
+Rel(homePage, router, "Dispatches work-area link activation to")
+Rel(shell, themeCtrl, "Subscribes to light/dark theme and motion preference state from")
+Rel(router, themeCtrl, "Queries motion transition duration budget from")
+@enduml

@@ -1,0 +1,65 @@
+@startuml
+title UML sequence behaviour — Open 0Photography showcase modal, trap focus and dismiss
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "PersonalPhotographyPage" as page
+  participant "ShowcaseModalDialog" as modal
+end box
+box "Frontend — Client State and Accessibility" #ECFDF3
+  participant "ShowcaseModalController" as ctrl
+  participant "ModalFocusManager" as focus
+  participant "StaticShowcaseStore" as store
+end box
+box "Browser — Web Platform APIs" #FFF4E5
+  participant "DOM Focus Manager" as dom
+end box
+
+visitor -> page : Load 0Photography default state (modal closed)
+page -> store : getTriad()
+store --> page : 3 ShowcasePhoto records with non-empty alt text, portfolio link, 0Contact link
+page --> visitor : Render 3 fixed-aspect thumbnails (CLS = 0), portfolio link, and 0Contact link (L2-045, L2-047)
+
+visitor -> page : Activate showcase image k (1, 2, or 3)
+page -> ctrl : open(k, triggerControlId) (L2-045)
+ctrl -> focus : captureTrigger(triggerControlId)
+focus --> ctrl : Trigger reference stored
+ctrl -> store : getBySlideIndex(k)
+store --> ctrl : ShowcasePhoto k
+ctrl -> ctrl : Transition Closed -> Open(k) locally (<= 100 ms, zero network calls) (L2-045, L2-047)
+ctrl --> modal : renderSlide(photo k) with Previous, Next, and Close controls
+modal -> focus : focusModalEntry()
+focus -> dom : Move keyboard focus into dialog
+dom --> modal : Focus inside modal
+modal --> visitor : Display image k in modal with zero layout shift (L2-045, L2-047)
+
+opt Visitor presses Tab or Shift+Tab while modal is open [Proposed production policy]
+  visitor -> modal : Press Tab or Shift+Tab
+  modal -> focus : trapTabKey(shiftKey) (L2-045 [Proposed policy])
+  focus -> dom : Wrap focus strictly within modal focusable controls
+  dom --> visitor : Keyboard focus stays inside modal
+end
+
+visitor -> modal : Activate Close control or press Escape
+modal -> ctrl : dismiss() (L2-045)
+ctrl -> ctrl : Transition Open -> Closed locally (<= 100 ms)
+ctrl --> modal : Unmount / hide modal dialog
+ctrl -> focus : restoreTriggerFocus() (L2-045)
+focus -> dom : Focus triggering showcase control (triggerControlId)
+dom --> visitor : Modal closed with focus restored to triggering thumbnail (L2-045)
+@enduml

@@ -1,0 +1,55 @@
+@startuml
+title UML sequence behaviour — Adapt theme, viewport, reduced motion and route fallback
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "PersonalSiteShell" as shell
+  participant "PersonalHomePage" as home
+end box
+box "Frontend — Client State and Policy" #ECFDF3
+  participant "ThemeAndMotionController" as theme
+  participant "StaticRouteController" as router
+  participant "StaticContentManifest" as manifest
+end box
+box "Browser — Web Platform APIs" #FFF4E5
+  participant "Viewport & Media Queries" as browser
+end box
+
+alt Theme or viewport change (XS through XL)
+  visitor -> browser : Resize viewport or toggle light/dark preference
+  browser -> theme : Emit color-scheme and reduced-motion media state
+  theme -> theme : Apply WCAG AA light/dark tokens (>= 4.5:1 text, >= 3:1 UI) (L2-040, L2-047)
+  opt prefers-reduced-motion: reduce [Proposed production policy]
+    theme -> theme : Disable non-essential transitions or cap duration <= 10 ms (L2-047)
+  end
+  theme --> shell : Updated theme and motion tokens
+  shell -> shell : Reflow XS-XL grid ensuring scrollWidth <= clientWidth (L2-040, L2-047)
+  shell --> visitor : Readable unclipped 0Home in active theme
+else Unknown or invalid route path entered
+  visitor -> router : Request unrecognized path
+  router -> manifest : findByPath(unknownPath)
+  manifest --> router : null (route not found)
+  router -> router : Transition to FallbackHome state (L2-047)
+  router --> home : Restore 0Home view without storage writes or server calls
+  home --> visitor : Display 0Home with primary work-area links operable
+else Webfont load failure or slow font network
+  browser -> shell : Font load timeout or error
+  shell -> shell : Apply font-display: swap fallback stack without blocking UI (L2-047)
+  shell --> visitor : Render legible fallback text with interactive links responsive <= 100 ms
+end
+@enduml

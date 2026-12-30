@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — List open-source projects on 0Source and open 0Project
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+autonumber
+actor "Public visitor" as visitor
+box "Frontend — Personal Public Website UI" #E0F2FE
+  participant "OpenSourceListPage" as sourcePage
+  participant "ProjectDetailPage" as detailPage
+end box
+box "Frontend — Client State and Policy" #ECFDF3
+  participant "StaticProjectCatalogStore" as store
+  participant "ExternalLinkPolicy" as policy
+  participant "ProjectCatalogNavigator" as nav
+end box
+
+visitor -> sourcePage : Open 0Source screen
+sourcePage -> store : loadCatalog()
+store --> sourcePage : OrderedProjectCatalog (N >= 1 projects, static bundle)
+loop Each project entry in catalog
+  sourcePage -> policy : validateGitHubLink(project.githubUrl, opensNewContext) (L2-042 [Proposed policy])
+  policy --> sourcePage : ValidatedExternalLink (https://, rel="noopener noreferrer" if new tab)
+end
+sourcePage --> visitor : Render projects with purpose, stack, GitHub link, and 0Project link across XS-XL (L2-042, L2-047)
+
+visitor -> sourcePage : Activate a project entry via pointer or Enter
+sourcePage -> nav : openProjectBySlug(slug) (L2-042)
+nav -> store : findBySlug(slug)
+store --> nav : Exact matching OpenSourceProject at position i
+nav -> nav : Transition Listing -> DetailActive(i) locally (<= 100 ms, zero network calls) (L2-042, L2-047)
+nav --> detailPage : Provide selected OpenSourceProject
+detailPage -> policy : validateGitHubLink(project.githubUrl, opensNewContext) (L2-043)
+policy --> detailPage : ValidatedExternalLink (https://)
+detailPage --> visitor : Display exact project steps/details, focusable GitHub link, and Next control (L2-042, L2-043)
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Explore consulting services
+
+Person(visitor, "Prospective client / visitor", "Inspects consulting services and initiates navigation to 0Source or 0Contact")
+
+Container_Boundary(webApp, "Personal Website Static App") {
+  Component(consultingPage, "ConsultingServicesPage", "Proposed UI View (0Consulting)", "Renders consulting offerings and keyboard-focusable links to 0Source and 0Contact")
+  Component(handoffCtrl, "ConsultingHandoffController", "Proposed Client Controller", "Handles <= 100 ms local route handoff to 0Source and topic-linked handoff to 0Contact")
+  Component(topicResolver, "ContactTopicResolver", "Proposed Client Helper", "Validates Software consulting topic parameter and handles fallback when unrecognized")
+  Component(consultingStore, "StaticConsultingStore", "Proposed Static Data Module", "Provides immutable ConsultingDocument compiled offline")
+  Component(sourceView, "OpenSourceListPage", "Proposed UI View (0Source)", "Destination displaying open-source work")
+  Component(contactView, "PersonalContactPage", "Proposed UI View (0Contact)", "Destination presenting Software consulting contact option ready for use")
+}
+
+Rel(visitor, consultingPage, "Reads offerings and activates open-source or consulting contact link")
+Rel(consultingPage, consultingStore, "Loads ConsultingDocument from")
+Rel(consultingPage, handoffCtrl, "Dispatches navigation actions to")
+Rel(handoffCtrl, sourceView, "Routes locally within 100 ms to")
+Rel(handoffCtrl, topicResolver, "Passes Software consulting ContactTopicHandoff to")
+Rel(topicResolver, contactView, "Activates ready Software consulting option on")
+@enduml

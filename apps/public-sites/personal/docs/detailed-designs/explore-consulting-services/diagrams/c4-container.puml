@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Explore consulting services
+
+Person(visitor, "Prospective client / visitor", "Reads consulting capabilities across XS-XL viewports in light or dark theme")
+
+System_Boundary(personalSite, "Personal Public Website (Static Client-Only)") {
+  Container(webApp, "Personal Website Static App", "HTML, CSS, TypeScript (Proposed)", "Renders 0Consulting, routes locally to 0Source, and passes Software consulting topic context to 0Contact within 100 ms")
+  Container(staticBundle, "Prebuilt Static Asset Bundle", "Static HTML, CSS tokens, JS", "Immutable public build containing approved consulting descriptions and zero private workspace business data")
+}
+
+System_Ext(staticHost, "Public Static Web Host / CDN", "Delivers read-only static files over HTTPS with no backend API")
+
+Rel(visitor, webApp, "Reads service details and activates 0Source or consulting contact link in", "Pointer / Keyboard")
+Rel(webApp, staticHost, "Fetches static bundle once on initial load", "HTTPS GET")
+Rel(staticHost, staticBundle, "Serves immutable files from", "Static storage")
+@enduml
