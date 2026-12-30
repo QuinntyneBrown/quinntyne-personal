@@ -14,6 +14,8 @@ When a visitor opens `0Home`, the browser renders the introduction and all five 
 
 ## Description
 
+The Home portrait bundles the original, app-local JPEG as a data URL so the browser decodes the same bytes as the approved frame. The static HTML includes the portrait before hydration, and the existing image CSP permits data URLs. The regression test checks the bundled bytes against the source JPEG.
+
 This repository currently contains requirements specifications (`docs/specs/L1.md`, `docs/specs/L2.md`), workspace publishing mocks (`docs/mocks/pages/sites/default.html`, `docs/mocks/pages/page-editor/www-quinton-com.html`, `docs/mocks/pages/history/www-quinton-com.html`, `docs/mocks/pages/new-site/view-6-personal.html`), and shared CSS tokens (`docs/mocks/assets/tokens.css`, bundling `DM Sans` and `DM Serif Display` WOFF2 fonts and `prefers-reduced-motion: reduce` overrides). No static HTML mocks for `0Home`–`0Contact` and no production personal-site source code exist in the repository yet. Every runtime component, controller, and data type described below is a **proposed** type introduced by this design.
 
 The vertical slice spans static asset delivery, the browser presentation layer, and client-side routing and theme state:

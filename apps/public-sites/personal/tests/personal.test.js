@@ -69,6 +69,23 @@ test("personal biography, photography, project cycle, consulting and contact", a
 });
 
 // Traces to L2-040 and the approved Home frame.
+test("personal Home preserves the approved portrait bytes", async (t) => {
+  const p = await openSite(t);
+  const portrait = p.getByRole("img", { name: "Public GitHub profile photograph" });
+  const source = await portrait.evaluate(async (image) => {
+    await image.decode();
+    return image.getAttribute("src");
+  });
+  const original = readFileSync("apps/public-sites/personal/assets/images/avatar.jpg");
+  assert.ok(
+    source === "data:image/jpeg;base64," + original.toString("base64"),
+    "Home must render the original JPEG bytes",
+  );
+  const staticHome = readFileSync("dist/personal/home.html", "utf8");
+  assert.ok(staticHome.includes('src="' + source + '"'));
+});
+
+// Traces to L2-040 and the approved Home frame.
 test("personal home links ease into hover color and respect reduced motion", async (t) => {
   const p = await openSite(t);
   const link = p.getByRole("button", { name: "More about me" });

@@ -1,8 +1,10 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { PageFrame, Portrait, More, Props, Page } from "./PublicPersonal";
+import portraitSource from "../assets/images/avatar-data.json";
+
 export const args = {
-  portrait: "./images/avatar-400.webp",
+  portrait: portraitSource,
   location: "Toronto, Canada",
 };
 export const argTypes = {
