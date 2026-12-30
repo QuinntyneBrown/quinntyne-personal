@@ -30,3 +30,5 @@ Discover Quinntyne’s work and choose a section to explore. Learn about Quinnty
 Dependencies — none. [Parent epic](113-personal-public-website.md) · Completion rules (`docs/definition-of-done.md`)
 
 Verified the Magic Patterns frame and generated static HTML with tests/personal.test.js and tests/public-access.test.js. Browser coverage includes five widths and both themes.
+
+The mobile Home, Consulting and Photography pages were each four pixels taller than their approved frames at 390 × 844 and DPR 1. The shared stacked footer now follows the approved row spacing and keeps its secondary controls at least 24 × 24 CSS pixels. Page heights match at that viewport. Pixel differences elsewhere on the pages remain open.

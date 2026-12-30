@@ -310,6 +310,8 @@ body {
   }
   .qb-footer :is(a, button):not(.qb-name) {
     font-size: 13px;
+    /* Keep 24px targets around the compact footer’s 20px text line. */
+    margin-block: -2px;
   }
   .qb-rows button {
     grid-template-columns: 1fr auto;

@@ -189,6 +189,35 @@ test("photography viewer covers the viewport without a native border", async (t)
   }
 });
 
+// Traces to L2-047 and the compact footer in the approved mobile frames.
+test("personal mobile footer retains 24px controls within the compact layout", async (t) => {
+  const p = await openSite(t);
+  const footer = p.getByRole("contentinfo");
+  for (const width of [390, 670]) {
+    await p.setViewportSize({ width, height: 844 });
+    for (const colorScheme of ["light", "dark"]) {
+      await p.emulateMedia({ colorScheme });
+      const layout = await footer.evaluate((element) => {
+        const brand = element.querySelector(".qb-name").getBoundingClientRect();
+        const footerBottom = element.getBoundingClientRect().bottom;
+        const paddingBottom = parseFloat(getComputedStyle(element).paddingBottom);
+        return [...element.querySelectorAll("a, button")]
+          .filter((control) => !control.classList.contains("qb-name"))
+          .map((control) => {
+            const { width, height, top, bottom } = control.getBoundingClientRect();
+            return [
+              width >= 24,
+              height >= 24,
+              top > brand.bottom,
+              bottom - footerBottom + paddingBottom,
+            ];
+          });
+      });
+      assert.deepEqual(layout, Array.from({ length: 3 }, () => [true, true, true, 2]));
+    }
+  }
+});
+
 test("personal responsive screens in both themes", async (t) => {
   const p = await openSite(t);
   for (const screen of [

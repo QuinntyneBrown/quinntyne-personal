@@ -18,3 +18,5 @@ The Home hover tests trace to L2-040 and check the approved animation timing, li
 The Home portrait regression checks the JPEG bytes in both rendered and static HTML. Two native light-theme captures at 1280 × 900 and DPR 1 produced a zero-difference portrait crop against the approved Home frame. [Issue 044](issues/044-personal-home-0home.md)
 
 The Photography viewer regression checks its viewport bounds and border at phone and desktop widths in both themes. Two native light-theme desktop captures produced a zero-difference left-edge crop against the approved open viewer. [Issue 049](issues/049-personal-photography-showcase-modal-0photography.md)
+
+The mobile footer regression checks stacked control placement and minimum target dimensions at 390 and 670 CSS pixels in both themes. The 390 × 844 light-theme captures match the approved page heights for Home, Consulting and Photography. [Issue 051](issues/051-personal-website-responsive-layout-accessibility-and-se.md)

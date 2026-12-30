@@ -11,6 +11,8 @@ J48 records the Home hover treatment and reduced-motion verification in [issue 0
 
 J48 also covers the Home portrait’s fidelity to the approved frame. The visual repair and remaining full-page differences are tracked in [issue 044](issues/044-personal-home-0home.md).
 
+J48 covers the shared compact footer rhythm and its touch targets through [issue 051](issues/051-personal-website-responsive-layout-accessibility-and-se.md).
+
 J50 records the Open Source separator hierarchy in [issue 046](issues/046-personal-open-source-listing-0source.md).
 
 J52 includes the full-bleed viewer edge and modal layout verification in [issue 049](issues/049-personal-photography-showcase-modal-0photography.md).
