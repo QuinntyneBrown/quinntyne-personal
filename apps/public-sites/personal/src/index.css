@@ -410,7 +410,8 @@ body {
   padding: 33px 0;
   border-top: 1px solid var(--line);
 }
-.qb-index .qb-project:first-child {
+.qb-index > .qb-project:first-child,
+.qb-index > :first-child > .qb-project:first-child {
   border-color: var(--ink);
 }
 .qb-index h2 {

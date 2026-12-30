@@ -95,6 +95,23 @@ test("personal home links ease into hover color and respect reduced motion", asy
   }
 });
 
+// Traces to L2-042 and the approved Open Source frame.
+test("open source uses a strong rule only above the first project", async (t) => {
+  const p = await openSite(t);
+  await p.locator("nav").getByText("Open source").click();
+  const colorsByTheme = {
+    light: ["rgb(29, 33, 30)", "rgb(204, 202, 193)"],
+    dark: ["rgb(248, 247, 242)", "rgb(100, 105, 97)"],
+  };
+  for (const [colorScheme, [ink, line]] of Object.entries(colorsByTheme)) {
+    await p.emulateMedia({ colorScheme });
+    const rules = await p.locator(".qb-index button").evaluateAll((buttons) =>
+      buttons.map((button) => getComputedStyle(button).borderTopColor),
+    );
+    assert.deepEqual(rules, [ink, line, line]);
+  }
+});
+
 test("personal responsive screens in both themes", async (t) => {
   const p = await openSite(t);
   for (const screen of [

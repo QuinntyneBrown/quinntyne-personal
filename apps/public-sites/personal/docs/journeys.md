@@ -9,4 +9,6 @@
 
 J48 records the Home hover treatment and reduced-motion verification in [issue 044](issues/044-personal-home-0home.md).
 
+J50 records the Open Source separator hierarchy in [issue 046](issues/046-personal-open-source-listing-0source.md).
+
 J53 records the Contact action layout and two-theme regression check in [issue 050](issues/050-personal-contact-mailto-links-and-clipboard-copy-0conta.md).
