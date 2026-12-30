@@ -5,6 +5,7 @@
   "cspExtra": "",
   "rootHeaders": true,
   "devPort": 4282,
+  "localHost": "quinntyne.local",
   "fonts": {
     "display": "docs/design-system/assets/dm-serif-display-latin-400-normal.woff2",
     "sans": "docs/design-system/assets/dm-sans-latin-wght-normal.woff2",
