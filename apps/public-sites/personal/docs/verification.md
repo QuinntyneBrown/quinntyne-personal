@@ -20,3 +20,15 @@ The Home portrait regression checks the JPEG bytes in both rendered and static H
 The Photography viewer regression checks its viewport bounds and border at phone and desktop widths in both themes. Two native light-theme desktop captures produced a zero-difference left-edge crop against the approved open viewer. [Issue 049](issues/049-personal-photography-showcase-modal-0photography.md)
 
 The mobile footer regression checks stacked control placement and minimum target dimensions at 390 and 670 CSS pixels in both themes. The 390 × 844 light-theme captures match the approved page heights for Home, Consulting and Photography. [Issue 051](issues/051-personal-website-responsive-layout-accessibility-and-se.md)
+
+### 046 · Open Source layout on M5
+
+Build Personal and run node --test --test-name-pattern="repository actions" apps/public-sites/personal/tests/personal.test.js from the repository root. Compare source.html after fonts load in Chromium at DPR 1 against the source mobile, tablet and desktop light frames in audit 83a5b216. The references.zip SHA-256 is 8cbe3b3ce94f5b8011cb8735e03316d9dbd6bcad3555e8538f93eda5877776e9. Count any changed RGB pixel and any missing or extra pixel once.
+
+| Viewport | Before | After |
+| --- | ---: | ---: |
+| 390 × 844 | 79,470 | 36,446 |
+| 768 × 1024 | 136,020 | 38,006 |
+| 1280 × 900 | 171,552 | 43,333 |
+
+The three page heights match. Full images still differ. Repeat captures were byte-identical at each width. Dark mode checks cover geometry only.

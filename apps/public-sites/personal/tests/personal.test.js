@@ -370,3 +370,26 @@ test("personal backlog links stay within app and cover L2-040..047 and J48..J53"
   for (let n = 40; n <= 47; n++) assert.ok(ids.has("L2-0" + n), "L2-0" + n);
   for (let n = 48; n <= 53; n++) assert.ok(ids.has("J" + n), "J" + n);
 });
+
+// L2-042 AC1, AC3 · issue 046
+test("repository actions fit the approved listing rows without overlapping details", async (t) => {
+  const p = await openSite(t);
+  await p.goto(pathToFileURL("dist/personal/source.html").href);
+  await p.evaluate(() => document.fonts.ready);
+  for (const colorScheme of ["light", "dark"]) {
+    await p.emulateMedia({ colorScheme });
+    for (const [width, height, expected] of [[390, 844, 1145], [768, 1024, 1160], [1280, 900, 923]]) {
+      await p.setViewportSize({ width, height });
+      const rows = p.locator(".qb-index > div");
+      assert.equal(await rows.count(), 3);
+      for (const row of await rows.all()) {
+        const detail = await row.getByRole("button").boundingBox();
+        const link = await row.getByRole("link").boundingBox();
+        assert.ok(link.height >= 24 && link.y >= detail.y + detail.height);
+        assert.ok(link.x >= 0 && link.x + link.width <= width);
+      }
+      const actual = await p.evaluate(() => document.documentElement.scrollHeight);
+      assert.equal(actual, expected, colorScheme + " listing at " + width);
+    }
+  }
+});

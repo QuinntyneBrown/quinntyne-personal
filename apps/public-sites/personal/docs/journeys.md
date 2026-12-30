@@ -18,3 +18,6 @@ J50 records the Open Source separator hierarchy in [issue 046](issues/046-person
 J52 includes the full-bleed viewer edge and modal layout verification in [issue 049](issues/049-personal-photography-showcase-modal-0photography.md).
 
 J53 records the Contact action layout and two-theme regression check in [issue 050](issues/050-personal-contact-mailto-links-and-clipboard-copy-0conta.md).
+
+J50 follow-up (046). Detail and GitHub navigation work. The three additional link lines extend the approved listing by 87 px on phone and desktop and 112 px on tablet. Check layout and target separation across widths.
+J50 listing heights and link separation now pass across all three reference widths in both themes. Full visual evidence for J48–J53 remains open under [114](issues/114-parity-references.md).

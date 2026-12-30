@@ -409,6 +409,15 @@ body {
   padding: 33px 0;
   border-top: 1px solid var(--line);
 }
+.qb-index button.qb-project {
+  padding-bottom: 9px;
+}
+.qb-index > div > .qb-link {
+  display: flex;
+  width: fit-content;
+  min-height: 24px;
+  padding-bottom: 2px;
+}
 .qb-index > .qb-project:first-child,
 .qb-index > :first-child > .qb-project:first-child {
   border-color: var(--ink);
@@ -561,6 +570,9 @@ button.qb-project:hover svg {
     gap: 15px;
     align-items: start;
   }
+  .qb-index button.qb-project p {
+    max-width: 40ch;
+  }
   .qb-project .qb-note:first-child {
     padding-top: 12px;
   }
@@ -604,6 +616,9 @@ button.qb-project:hover svg {
     grid-template-columns: 25px 1fr 26px;
     gap: 12px;
     padding: 26px 0;
+  }
+  .qb-index button.qb-project {
+    padding-bottom: 2px;
   }
   .qb-index .qb-project p {
     grid-column: 2/4;

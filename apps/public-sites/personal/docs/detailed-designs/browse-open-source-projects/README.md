@@ -97,3 +97,7 @@ When a project carries a non-`https://` GitHub URL, `ExternalLinkPolicy` blocks 
 ## Public runtime
 
 Build the supplied Magic Patterns screens as isolated, client-only static assets with local images and fonts. Navigation uses in-memory state. The rendered HTML snapshots also serve as phone and desktop mocks in both color schemes. No private service, analytics or browser persistence is required.
+
+### 046 · Repository actions
+
+The approved Source frame has one detail button per row. L2-042 also requires a GitHub link. Keep the two controls as siblings in tab order. Use 24 px of the existing lower inset for the link, retaining its underline, icon, theme and focus styling. Use minimum sizing and normal flow so zoom can expand the row. The standalone mock is a placeholder. Check the built snapshot in both themes.

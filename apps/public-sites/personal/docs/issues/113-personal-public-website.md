@@ -12,3 +12,5 @@
 - [x] [049 — Personal Photography Showcase Modal (`0Photography`)](049-personal-photography-showcase-modal-0photography.md)
 - [x] [050 — Personal Contact `mailto:` Links and Clipboard Copy (`0Contact`)](050-personal-contact-mailto-links-and-clipboard-copy-0conta.md)
 - [x] [051 — Personal Website Responsive Layout, Accessibility and Security (`sAqBkJNBPaXGaqf4D76iVT`)](051-personal-website-responsive-layout-accessibility-and-se.md)
+
+Post-delivery verification. [046](046-personal-open-source-listing-0source.md) now includes listing height and link separation. [114](114-parity-references.md) tracks outstanding visual evidence separately from functional completion.

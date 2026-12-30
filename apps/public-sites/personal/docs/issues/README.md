@@ -13,3 +13,4 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Completed · [050 — Personal Contact `mailto:` Links and Clipboard Copy (`0Contact`)](050-personal-contact-mailto-links-and-clipboard-copy-0conta.md)
 - Completed · [051 — Personal Website Responsive Layout, Accessibility and Security (`sAqBkJNBPaXGaqf4D76iVT`)](051-personal-website-responsive-layout-accessibility-and-se.md)
 - Completed · [113 — Personal public website](113-personal-public-website.md)
+- Open · [114 — Reconcile Personal visual references](114-parity-references.md)
