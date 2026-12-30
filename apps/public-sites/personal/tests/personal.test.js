@@ -79,7 +79,7 @@ test("personal home links ease into hover color and respect reduced motion", asy
 
   await p.emulateMedia({ reducedMotion: "no-preference" });
   await link.hover();
-  assert.deepEqual(await transition(), ["--qb-hero-hover", "0.18s", "ease"]);
+  assert.deepEqual(await transition(), ["--qb-hover-progress", "0.18s", "ease"]);
 
   await p.emulateMedia({ reducedMotion: "reduce" });
   assert.deepEqual(await transition(), ["none", "0s", "ease"]);
@@ -92,6 +92,41 @@ test("personal home links ease into hover color and respect reduced motion", asy
     assert.deepEqual(colors, colorScheme === "light"
       ? ["color(srgb 0.701961 0.192157 0.0666667)", "#b33111"]
       : ["color(srgb 1 0.584314 0.498039)", "#ff957f"]);
+  }
+});
+
+// Traces to L2-040 and the links in the approved Home frame.
+test("personal home navigation and work links ease hover in both themes", async (t) => {
+  const p = await openSite(t);
+  for (const width of [1280, 390]) {
+    await p.setViewportSize({ width, height: 900 });
+    if (width === 390) await p.getByRole("button", { name: "Open menu" }).click();
+    const nav = p.getByRole("navigation", { name: "Site navigation" });
+    const [about, work] = [
+      nav.getByRole("button", { name: "About", exact: true }),
+      p.getByRole("button", { name: "Open source Projects on GitHub" }),
+    ];
+    for (const colorScheme of ["light", "dark"]) {
+      await p.emulateMedia({ colorScheme, reducedMotion: "no-preference" });
+      for (const link of [about, work]) {
+        await p.mouse.move(0, 0);
+        await link.hover();
+        const transition = await link.evaluate((button) => {
+          const style = getComputedStyle(button);
+          return [style.transitionProperty, style.transitionDuration, style.transitionTimingFunction];
+        });
+        assert.deepEqual(transition, ["--qb-hover-progress", "0.18s", "ease"]);
+        await p.emulateMedia({ reducedMotion: "reduce" });
+        const reduced = await link.evaluate((button) => {
+          const style = getComputedStyle(button);
+          return [style.transitionProperty, style.color];
+        });
+        assert.deepEqual(reduced, ["none", colorScheme === "light"
+          ? "color(srgb 0.701961 0.192157 0.0666667)"
+          : "color(srgb 1 0.584314 0.498039)"]);
+        await p.emulateMedia({ reducedMotion: "no-preference" });
+      }
+    }
   }
 });
 

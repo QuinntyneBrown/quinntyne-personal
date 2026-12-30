@@ -1,7 +1,7 @@
 body {
   background: #f8f7f2;
 }
-@property --qb-hero-hover {
+@property --qb-hover-progress {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 0%;
@@ -13,6 +13,7 @@ body {
   --dim: #535650;
   --line: #cccac1;
   --qb-hover-ink: #b33111;
+  --qb-inverse-hover-ink: #ff957f;
   --serif: "Instrument Serif", "Times New Roman", serif;
   --copy: "DM Sans", "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
@@ -23,18 +24,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .qb-public :is(button, a) {
-  color: inherit;
+  color: color-mix(in srgb, var(--qb-hover-ink) var(--qb-hover-progress), currentColor);
   cursor: pointer;
   text-decoration: none;
-  transition: none;
+  /* Interpolate hover progress so text switches palettes as soon as the theme changes. */
+  transition: --qb-hover-progress 0.18s ease;
 }
 .qb-public :is(button, a):focus-visible {
   outline: 2px solid #b33111;
   outline-offset: 6px;
 }
-.qb-public :is(button, a):hover,
-.qb-top [aria-current] {
-  color: #b33111;
+.qb-public :is(button, a):hover {
+  --qb-hover-progress: 100%;
+}
+.qb-top nav [aria-current] {
+  color: var(--qb-hover-ink);
 }
 .qb-wrap {
   width: 90%;
@@ -177,13 +181,6 @@ body {
 }
 .qb-hero .qb-link {
   margin-top: 34px;
-}
-.qb-public .qb-hero .qb-link {
-  color: color-mix(in srgb, var(--qb-hover-ink) var(--qb-hero-hover), var(--ink));
-  transition: --qb-hero-hover 0.18s ease;
-}
-.qb-hero .qb-link:hover {
-  --qb-hero-hover: 100%;
 }
 .qb-frame {
   position: relative;
@@ -466,6 +463,7 @@ button.qb-project:hover svg {
   transform: scale(1.035);
 }
 .qb-modal {
+  --qb-hover-ink: var(--qb-inverse-hover-ink);
   background: var(--ink);
   color: var(--paper);
   position: fixed;
@@ -493,6 +491,9 @@ button.qb-project:hover svg {
 }
 .qb-modal button {
   padding: 8px;
+}
+.qb-public .qb-modal button:focus-visible {
+  outline-color: var(--qb-hover-ink);
 }
 .qb-modal > img {
   min-height: 0;

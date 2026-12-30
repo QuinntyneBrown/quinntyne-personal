@@ -38,11 +38,10 @@ body {
     --ember: #ff896d;
     --accent: #ff896d;
     --qb-hover-ink: #ff957f;
+    --qb-inverse-hover-ink: #b33111;
     background: var(--paper);
     color: var(--ink);
   }
-  .qb-public :is(button, a):hover,
-  .qb-top [aria-current],
   .qform [role="alert"] {
     color: #ff957f;
   }
