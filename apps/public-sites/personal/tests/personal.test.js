@@ -164,6 +164,31 @@ test("open source uses a strong rule only above the first project", async (t) =>
   }
 });
 
+// Traces to L2-045 and the approved open Photography viewer.
+test("photography viewer covers the viewport without a native border", async (t) => {
+  const p = await openSite(t);
+  await p.locator("nav").getByText("Photography", { exact: true }).click();
+  const thumbnail = p.getByRole("button", { name: "Enlarge Portrait study" });
+  const dialog = p.getByRole("dialog", { name: "Photograph viewer" });
+
+  for (const { width, height } of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    await p.setViewportSize({ width, height });
+    for (const colorScheme of ["light", "dark"]) {
+      await p.emulateMedia({ colorScheme });
+      await thumbnail.click();
+      await dialog.waitFor();
+      const edge = await dialog.evaluate((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        const { borderWidth } = getComputedStyle(element);
+        return { x, y, width, height, borderWidth };
+      });
+      assert.deepEqual(edge, { x: 0, y: 0, width, height, borderWidth: "0px" });
+      await p.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+    }
+  }
+});
+
 test("personal responsive screens in both themes", async (t) => {
   const p = await openSite(t);
   for (const screen of [

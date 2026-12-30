@@ -13,4 +13,6 @@ J48 also covers the Home portrait’s fidelity to the approved frame. The visual
 
 J50 records the Open Source separator hierarchy in [issue 046](issues/046-personal-open-source-listing-0source.md).
 
+J52 includes the full-bleed viewer edge and modal layout verification in [issue 049](issues/049-personal-photography-showcase-modal-0photography.md).
+
 J53 records the Contact action layout and two-theme regression check in [issue 050](issues/050-personal-contact-mailto-links-and-clipboard-copy-0conta.md).

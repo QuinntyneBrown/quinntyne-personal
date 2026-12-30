@@ -16,3 +16,5 @@ node --test apps/public-sites/personal/tests/*.test.js
 The Home hover tests trace to L2-040 and check the approved animation timing, light and dark hover colors, and reduced-motion override on the hero action, header navigation, and work links. [Issue 044](issues/044-personal-home-0home.md)
 
 The Home portrait regression checks the JPEG bytes in both rendered and static HTML. Two native light-theme captures at 1280 × 900 and DPR 1 produced a zero-difference portrait crop against the approved Home frame. [Issue 044](issues/044-personal-home-0home.md)
+
+The Photography viewer regression checks its viewport bounds and border at phone and desktop widths in both themes. Two native light-theme desktop captures produced a zero-difference left-edge crop against the approved open viewer. [Issue 049](issues/049-personal-photography-showcase-modal-0photography.md)

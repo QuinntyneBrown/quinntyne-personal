@@ -466,6 +466,7 @@ button.qb-project:hover svg {
   --qb-hover-ink: var(--qb-inverse-hover-ink);
   background: var(--ink);
   color: var(--paper);
+  border: 0;
   position: fixed;
   inset: 0;
   max-height: 100vh;

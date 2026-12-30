@@ -14,6 +14,8 @@ In its default closed state, `0Photography` renders all three thumbnails with no
 
 ## Description
 
+The native dialog fills the viewport with the theme’s viewer surface. Its component style removes the browser’s default border so the surface extends to the viewport edges. The dialog’s focus outlines remain on the interactive controls.
+
 Existing repository artifacts supply the requirements (`docs/specs/L1.md`, `docs/specs/L2.md`), shared CSS tokens (`docs/mocks/assets/tokens.css`, including `--color-bg-backdrop`, `--z-modal`, light/dark tokens, and `prefers-reduced-motion: reduce`), workspace site editor references (`docs/mocks/pages/page-editor/www-quinton-com.html` showing the `Photography` tab and public image selection for `www.quinton.com`), and sample local JPEG assets under `docs/mocks/assets/`. No static HTML mock for `0Photography` and no production personal-site source code exist in the repository yet. Every runtime component, controller, and data model described below is a **proposed** type introduced by this design.
 
 The vertical slice spans static asset delivery, the `0Photography` showcase grid, the modal viewer, cyclic index state, and keyboard focus management:
