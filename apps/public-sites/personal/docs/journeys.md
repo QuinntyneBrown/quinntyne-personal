@@ -8,3 +8,5 @@
 | J53 | Contact Quinntyne | Open a prefilled email or copy the contact address. | 100% | 0 |
 
 J48 records the Home hover treatment and reduced-motion verification in [issue 044](issues/044-personal-home-0home.md).
+
+J53 records the Contact action layout and two-theme regression check in [issue 050](issues/050-personal-contact-mailto-links-and-clipboard-copy-0conta.md).

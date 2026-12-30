@@ -53,7 +53,7 @@ export default function Contact(props: Props & Partial<typeof args>) {
               ? "Tell me what you’d like to photograph, where and when."
               : "Have a project in mind, a question about my code or a photograph you’d like to make? Send me an email."}
         </p>
-        <div>
+        <div className="qb-contact-actions">
           <a
             className="qb-link"
             href={"mailto:" + to + "?subject=" + encodeURIComponent(subject)}

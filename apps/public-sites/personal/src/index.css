@@ -517,13 +517,14 @@ button.qb-project:hover svg {
 .qb-contact .qb-link {
   font-size: clamp(18px, 1.65vw, 25px);
 }
-.qb-contact > div:last-child {
+.qb-contact-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 22px;
   justify-content: center;
   align-items: center;
 }
-.qb-contact > div:last-child button {
+.qb-contact-actions button {
   display: flex;
   align-items: center;
   gap: 6px;

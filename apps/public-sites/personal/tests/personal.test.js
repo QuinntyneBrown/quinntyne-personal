@@ -129,6 +129,23 @@ test("personal responsive screens in both themes", async (t) => {
   }
 });
 
+// Traces to L2-046 and the approved Contact frame.
+test("contact aligns the email link and copy control in the primary action row", async (t) => {
+  const p = await openSite(t);
+  await p.locator("nav").getByText("Contact").click();
+  const copy = p.getByRole("button", { name: "Copy", exact: true });
+
+  for (const colorScheme of ["light", "dark"]) {
+    await p.emulateMedia({ colorScheme });
+    const layout = await copy.evaluate((button) => {
+      const row = getComputedStyle(button.parentElement);
+      const control = getComputedStyle(button);
+      return [row.display, row.justifyContent, row.columnGap, control.display, control.alignItems];
+    });
+    assert.deepEqual(layout, ["flex", "center", "22px", "flex", "center"]);
+  }
+});
+
 test("contact copy timer restarts", async (t) => {
   const p = await openSite(t);
   await p.locator("nav").getByText("Contact").click();
