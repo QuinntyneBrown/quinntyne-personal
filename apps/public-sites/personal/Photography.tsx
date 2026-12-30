@@ -74,6 +74,11 @@ export default function Photography(props: Props & Partial<typeof args>) {
         className="qb-modal"
         aria-label="Photograph viewer"
         onKeyDown={(e) => {
+          if(e.key==='Tab'){
+            const buttons=e.currentTarget.querySelectorAll('button')
+            const from=e.shiftKey?buttons[0]:buttons[buttons.length-1]
+            if(document.activeElement===from){e.preventDefault();buttons[e.shiftKey?buttons.length-1:0].focus()}
+          }
           if (e.key === "ArrowRight") shift(1);
           if (e.key === "ArrowLeft") shift(-1);
         }}

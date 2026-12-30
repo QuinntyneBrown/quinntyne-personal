@@ -154,7 +154,7 @@ export function PageFrame({
             ))}
           </nav>
         </header>
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <footer className="qb-footer">
           <Link to="home" go={goTo} className="qb-name">
             <Mark size={24} color="currentColor" accent="#E44724" />
