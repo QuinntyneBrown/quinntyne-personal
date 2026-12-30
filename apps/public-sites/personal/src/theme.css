@@ -37,6 +37,7 @@ body {
     --muted: #c8c9c2;
     --ember: #ff896d;
     --accent: #ff896d;
+    --qb-hover-ink: #ff957f;
     background: var(--paper);
     color: var(--ink);
   }

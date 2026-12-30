@@ -6,3 +6,5 @@
 | J51 | Explore consulting services | Review available services and start a topic-specific enquiry. | 100% | 0 |
 | J52 | View the photography showcase | Browse featured photographs on the personal site. | 100% | 0 |
 | J53 | Contact Quinntyne | Open a prefilled email or copy the contact address. | 100% | 0 |
+
+J48 records the Home hover treatment and reduced-motion verification in [issue 044](issues/044-personal-home-0home.md).

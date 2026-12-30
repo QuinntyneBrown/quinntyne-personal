@@ -1,12 +1,18 @@
 body {
   background: #f8f7f2;
 }
+@property --qb-hero-hover {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
 .qb-public {
   --paper: #f8f7f2;
   --ink: #1d211e;
   --accent: #e44724;
   --dim: #535650;
   --line: #cccac1;
+  --qb-hover-ink: #b33111;
   --serif: "Instrument Serif", "Times New Roman", serif;
   --copy: "DM Sans", "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
@@ -171,6 +177,13 @@ body {
 }
 .qb-hero .qb-link {
   margin-top: 34px;
+}
+.qb-public .qb-hero .qb-link {
+  color: color-mix(in srgb, var(--qb-hover-ink) var(--qb-hero-hover), var(--ink));
+  transition: --qb-hero-hover 0.18s ease;
+}
+.qb-hero .qb-link:hover {
+  --qb-hero-hover: 100%;
 }
 .qb-frame {
   position: relative;

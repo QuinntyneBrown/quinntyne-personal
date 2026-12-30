@@ -12,3 +12,5 @@ node --test apps/public-sites/personal/tests/*.test.js
 - Detailed design: [detailed-designs](detailed-designs/README.md)
 - Mocks: [mocks](mocks/README.md)
 - Build contract: repo-level `docs/public-sites-build.md`
+
+The Home hover test traces to L2-040 and checks the approved animation timing and the reduced-motion override. [Issue 044](issues/044-personal-home-0home.md)

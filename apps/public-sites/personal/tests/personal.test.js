@@ -68,6 +68,33 @@ test("personal biography, photography, project cycle, consulting and contact", a
   await p.getByText("Copy", { exact: true }).waitFor();
 });
 
+// Traces to L2-040 and the approved Home frame.
+test("personal home links ease into hover color and respect reduced motion", async (t) => {
+  const p = await openSite(t);
+  const link = p.getByRole("button", { name: "More about me" });
+  const transition = () => link.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return [style.transitionProperty, style.transitionDuration, style.transitionTimingFunction];
+  });
+
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await link.hover();
+  assert.deepEqual(await transition(), ["--qb-hero-hover", "0.18s", "ease"]);
+
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  assert.deepEqual(await transition(), ["none", "0s", "ease"]);
+  for (const colorScheme of ["light", "dark"]) {
+    await p.emulateMedia({ colorScheme });
+    const colors = await link.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.color, style.getPropertyValue("--qb-hover-ink")];
+    });
+    assert.deepEqual(colors, colorScheme === "light"
+      ? ["color(srgb 0.701961 0.192157 0.0666667)", "#b33111"]
+      : ["color(srgb 1 0.584314 0.498039)", "#ff957f"]);
+  }
+});
+
 test("personal responsive screens in both themes", async (t) => {
   const p = await openSite(t);
   for (const screen of [
