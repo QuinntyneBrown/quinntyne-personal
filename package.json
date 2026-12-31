@@ -9,6 +9,7 @@
     "start": "node scripts/dev.js start personal",
     "start:personal": "npm start --",
     "start:gateway": "node scripts/local-gateway.js",
+    "start:gateway:standard": "node scripts/local-gateway.js --standard-ports",
     "build": "node scripts/build-public-sites.js",
     "build:personal": "npm run build -- personal",
     "screenshots": "node scripts/screenshots.js",

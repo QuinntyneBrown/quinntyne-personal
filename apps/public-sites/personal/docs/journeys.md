@@ -23,3 +23,5 @@ J50 follow-up (046). Detail and GitHub navigation work. The three additional lin
 J50 listing heights and link separation now pass across all three reference widths in both themes. Full visual evidence for J48–J53 remains open under [114](issues/114-parity-references.md).
 
 J48–J53 carry forward through the standalone extraction in [issue 115](issues/115-standalone-personal.md).
+
+J48 and J52 include the standard-port Personal entry point and legacy Photography bookmarks. The gateway tests and showcase asset notices are recorded in [issue 115](issues/115-standalone-personal.md).

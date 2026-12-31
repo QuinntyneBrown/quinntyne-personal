@@ -8,7 +8,7 @@ Build and run Personal independently with its original experience and security p
 
 ## Requirements
 
-[L1-013](../specs/L1.md#l1-013), [L2-040–047](../specs/L2.md#l2-040) and [standalone verification](../verification.md).
+[L1-013](../specs/L1.md#l1-013), [L2-040–047](../specs/L2.md#l2-040), [L2-048](../specs/L2.md#l2-048) and [standalone verification](../verification.md).
 
 ## Design
 
@@ -24,3 +24,5 @@ Build and run Personal independently with its original experience and security p
 ## Notes
 
 The external photography link uses the existing Photography hostname directly, matching the old gateway redirect target. Original start IDs remain accepted. Issue 114 covers separate design-to-production visual reconciliation.
+
+Legacy bookmarks enter the Personal gateway and resolve to the Photography hostname. Gateway tests trace to L2-048 and check suffix and query handling, the HTTP upgrade and the TLS site response. The Personal entry point uses the same TLS gateway on standard and development ports. The [asset notices](../design-system/README.md#asset-notices) record the sources and license for all four JPEGs.

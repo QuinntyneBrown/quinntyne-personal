@@ -40,6 +40,12 @@ export const DEFAULT_HTTP_PORT = Number(process.env.GATEWAY_HTTP_PORT || 4290);
 export const DEFAULT_HTTPS_PORT = Number(process.env.GATEWAY_HTTPS_PORT || 4291);
 export const DEFAULT_TLS_DIR = resolve(".local-tls");
 
+const STANDARD_PORT_PROFILE = {
+  addresses: ["127.0.0.72"],
+  httpPort: 80,
+  httpsPort: 443,
+};
+
 export function discoverLocalTargets() {
   const targets = [];
   const seenHosts = new Set();
@@ -218,6 +224,7 @@ function applyHeaders(res, headers) {
 }
 
 export async function startGateway({
+  addresses = ["127.0.0.1", "::1"],
   httpPort = DEFAULT_HTTP_PORT,
   httpsPort = DEFAULT_HTTPS_PORT,
   tlsDir = DEFAULT_TLS_DIR,
@@ -273,9 +280,12 @@ export async function startGateway({
     }
 
     if (!existsSync(filePath) || !statSync(filePath).isFile()) {
-      if (pathname === "/portfolio/index.html") {
+      if (segments[1] === "portfolio") {
+        const suffix = pathname.slice("/portfolio".length) || "/";
         applyHeaders(res, headers);
-        return res.writeHead(302, { Location: "https://photography.quinntyne.local/index.html" }).end();
+        return res
+          .writeHead(302, { Location: `https://photography.quinntyne.local${suffix}` })
+          .end();
       }
       applyHeaders(res, headers);
       return res.writeHead(404).end();
@@ -295,7 +305,7 @@ export async function startGateway({
   let boundHttpPort = httpPort;
   let boundHttpsPort = httpsPort;
 
-  for (const address of ["127.0.0.1", "::1"]) {
+  for (const address of addresses) {
     const httpServer = http.createServer((req, res) => {
       const hostname = normalizeHost(req.headers.host);
       const target = byHost.get(hostname);
@@ -354,7 +364,9 @@ const isEntrypoint =
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 
 if (isEntrypoint) {
-  const gateway = await startGateway();
+  const gateway = await startGateway(
+    process.argv.includes("--standard-ports") ? STANDARD_PORT_PROFILE : undefined,
+  );
   let closing = false;
   const shutdown = async () => {
     if (closing) return;

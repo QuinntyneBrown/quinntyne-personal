@@ -4,7 +4,7 @@ Standalone static Personal website for Quinntyne Brown. The app, design system, 
 
 ## Develop and test
 
-Use Node.js 22.13 or later.
+Use Node.js 22.13 or later and OpenSSL on `PATH` for the gateway tests.
 
 ```sh
 npm ci
@@ -25,7 +25,7 @@ npm test
 
 ## Serving the site
 
-Serve `dist/personal/` as the document root, including the per-site `_headers` rules. The site includes pre-rendered pages, a local browser bundle, fonts and image derivatives. The existing local hostname is `quinntyne.local`. `npm run start:gateway` serves the built site over loopback HTTPS on port 4291 with HTTP redirects on 4290, using OpenSSL and checkout-local TLS files. Existing host forwarding, DNS and trust are managed separately. The photography link targets the existing `photography.quinntyne.local` site.
+Serve `dist/personal/` as the document root and apply the per-site `_headers` rules. The site includes pre-rendered pages, a local browser bundle, fonts and image derivatives. The [Personal gateway configuration](docs/local-gateway.md) covers `https://quinntyne.local` on port 443, the development listener on port 4291, local TLS trust, and route checks. The Photography link and legacy `/portfolio` routes lead to `photography.quinntyne.local`.
 
 ## Design and rollback
 
