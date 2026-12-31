@@ -7,7 +7,7 @@ import https from "node:https";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
-import { startGateway } from "../scripts/local-gateway.js";
+import { startGateway } from "../../../../scripts/local-gateway.js";
 
 const hostname = "quinntyne.local";
 const tlsDir = mkdtempSync(join(tmpdir(), "personal-gateway-test-"));
