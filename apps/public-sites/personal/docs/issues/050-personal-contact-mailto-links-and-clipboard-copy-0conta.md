@@ -31,4 +31,4 @@ Dependencies — none. [Parent epic](113-personal-public-website.md) · Completi
 
 Verified the Magic Patterns frame and generated static HTML with tests/personal.test.js and tests/public-access.test.js. Browser coverage includes five widths and both themes.
 
-The approved Contact frame (`fKkkmNs27sxMETtwFAdjhP`) centers the email link and Copy button in one action row. The action row now has a dedicated class so additional topic links do not affect its layout. It wraps on narrow screens. The standalone mock is a placeholder and Magic Patterns governs the action layout. The topic links remain available under L2-046.
+The approved Contact frame ([Contact](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=xzV6vLgFfJReSDBWSHLyq2)) centers the email link and Copy button in one action row. The action row now has a dedicated class so additional topic links do not affect its layout. It wraps on narrow screens. The standalone mock is a placeholder and Magic Patterns governs the action layout. The topic links remain available under L2-046.

@@ -1,8 +1,10 @@
 # Initiate personal contact
 
+> Historical design proposal from the monorepo. See the [current design index](../../design-reference.md) and [verification](../../verification.md).
+
 ## Overview
 
-The personal contact screen (`0Contact`, screen `fKkkmNs27sxMETtwFAdjhP`) within the personal public website (`sAqBkJNBPaXGaqf4D76iVT`) lets visitors start an email conversation with Quinntyne without forms, databases, or server-side mail relays. It provides three topic-prefilled `mailto:` links (`Hello, Quinntyne`, `Software consulting`, and `Photography`) together with a visible email address and a `Copy` button that supports Clipboard API copying, DOM text-selection fallback, and a `2500 ms` automatic label reset.
+The personal contact screen (`0Contact`, screen [Contact](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=xzV6vLgFfJReSDBWSHLyq2)) within the personal public website ([Quinntyne Brown](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=wLA5drg4JRYvaa1siW3n8q)) lets visitors start an email conversation with Quinntyne without forms, databases, or server-side mail relays. It provides three topic-prefilled `mailto:` links (`Hello, Quinntyne`, `Software consulting`, and `Photography`) together with a visible email address and a `Copy` button that supports Clipboard API copying, DOM text-selection fallback, and a `2500 ms` automatic label reset.
 
 This document defines three local terms at first use:
 

@@ -1,8 +1,10 @@
 # Browse open-source projects
 
+> Historical design proposal from the monorepo. See the [current design index](../../design-reference.md) and [verification](../../verification.md).
+
 ## Overview
 
-The open-source listing screen (`0Source`, screen `mqnyAzfpbQaDvrs5dGePy3`) and the project detail screen (`0Project`, screen `vVGNhMpJK8SjdKBBQoeSsu`) form one continuous reading flow within the personal public website (`sAqBkJNBPaXGaqf4D76iVT`). Visitors scan every published open-source project on `0Source`—seeing its purpose, technology stack, external GitHub link, and link to `0Project`—then open a project on `0Project` to inspect its steps and details and advance cyclically across the ordered project list via `Next`.
+The open-source listing screen (`0Source`, screen [Open source](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=aTWxLxRiZsDtaidwxxweqs)) and the project detail screen (`0Project`, screen [Project detail](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=iCdVL3wEvBkryTsT5mr3QL)) form one continuous reading flow within the personal public website ([Quinntyne Brown](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=wLA5drg4JRYvaa1siW3n8q)). Visitors scan every published open-source project on `0Source`—seeing its purpose, technology stack, external GitHub link, and link to `0Project`—then open a project on `0Project` to inspect its steps and details and advance cyclically across the ordered project list via `Next`.
 
 This document defines three local terms at first use:
 

@@ -31,7 +31,7 @@ Dependencies — none. [Parent epic](113-personal-public-website.md) · Completi
 
 Verified the Magic Patterns frame and generated static HTML with tests/personal.test.js and tests/public-access.test.js. Browser coverage includes five widths and both themes.
 
-The approved Open Source screen (`mqnyAzfpbQaDvrs5dGePy3`) uses a strong rule at the top of the list and softer rules between projects. The selector follows list order across the wrappers added for the GitHub links required by L2-042. The standalone mock is a placeholder. The browser regression test checks the separator hierarchy in both themes.
+The approved Open Source screen ([Open source](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=aTWxLxRiZsDtaidwxxweqs)) uses a strong rule at the top of the list and softer rules between projects. The selector follows list order across the wrappers added for the GitHub links required by L2-042. The standalone mock is a placeholder. The browser regression test checks the separator hierarchy in both themes.
 
 ### M5 audit 83a5b216
 

@@ -11,6 +11,8 @@ See [journeys](../journeys.md) and repo-level completion rules (`docs/definition
 - Completed · [048 — Personal Consulting Services (`0Consulting`)](048-personal-consulting-services-0consulting.md)
 - Completed · [049 — Personal Photography Showcase Modal (`0Photography`)](049-personal-photography-showcase-modal-0photography.md)
 - Completed · [050 — Personal Contact `mailto:` Links and Clipboard Copy (`0Contact`)](050-personal-contact-mailto-links-and-clipboard-copy-0conta.md)
-- Completed · [051 — Personal Website Responsive Layout, Accessibility and Security (`sAqBkJNBPaXGaqf4D76iVT`)](051-personal-website-responsive-layout-accessibility-and-se.md)
+- Completed · [051 — Personal Website Responsive Layout, Accessibility and Security](051-personal-website-responsive-layout-accessibility-and-se.md)
 - Completed · [113 — Personal public website](113-personal-public-website.md)
 - Open · [114 — Reconcile Personal visual references](114-parity-references.md)
+
+- Completed · [115 — Extract the standalone Personal website](115-standalone-personal.md)

@@ -1,4 +1,4 @@
-# 051 — Personal Website Responsive Layout, Accessibility and Security (`sAqBkJNBPaXGaqf4D76iVT`)
+# 051 — Personal Website Responsive Layout, Accessibility and Security ([Quinntyne Brown](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=wLA5drg4JRYvaa1siW3n8q))
 
 **Status:** Completed · **Type:** Slice · **Journey:** J48 J49 J50 J51 J52 J53 · **Effort:** 3 days
 

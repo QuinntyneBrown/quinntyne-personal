@@ -1,8 +1,10 @@
 # Navigate personal home
 
+> Historical design proposal from the monorepo. See the [current design index](../../design-reference.md) and [verification](../../verification.md).
+
 ## Overview
 
-The personal public website (`sAqBkJNBPaXGaqf4D76iVT`, represented as `www.quinton.com` in workspace publishing mocks) is an anonymous, static, read-only web property published independently from Quinntyne Life OS. No workspace backend, authentication endpoint, or server-side database runs behind the public site. The home screen (`0Home`, screen `qE3GaSLvjVfe2aDaLAYEKU`) serves as the primary landing entry point for visitors, presenting Quinntyne's introduction and direct links to every work area on the site.
+The personal public website ([Quinntyne Brown](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=wLA5drg4JRYvaa1siW3n8q), represented as `www.quinton.com` in workspace publishing mocks) is an anonymous, static, read-only web property published independently from Quinntyne Life OS. No workspace backend, authentication endpoint, or server-side database runs behind the public site. The home screen (`0Home`, screen [Home](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=khjHdRGnhDyRdRN3r3xQ2p)) serves as the primary landing entry point for visitors, presenting Quinntyne's introduction and direct links to every work area on the site.
 
 This document uses three local terms defined below:
 

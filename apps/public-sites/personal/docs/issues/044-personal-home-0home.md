@@ -31,7 +31,7 @@ Dependencies — none. [Parent epic](113-personal-public-website.md) · Completi
 
 Verified the Magic Patterns frame and generated static HTML with tests/personal.test.js and tests/public-access.test.js. Browser coverage includes five widths and both themes.
 
-The [approved Home screen](https://www.magicpatterns.com/os/uwT8UHtBcehYdA5D3TC411) (`qE3GaSLvjVfe2aDaLAYEKU`) defines a 180 ms color transition on buttons and links. The standalone Home HTML is a placeholder, so the Magic Patterns preview and source govern this interaction. The hero's “More about me” button animates between the current theme's colors. The regression test covers timing, endpoint colors and reduced motion.
+The [approved Home screen](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=khjHdRGnhDyRdRN3r3xQ2p) ([Home](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=khjHdRGnhDyRdRN3r3xQ2p)) defines a 180 ms color transition on buttons and links. The standalone Home HTML is a placeholder, so the Magic Patterns preview and source govern this interaction. The hero's “More about me” button animates between the current theme's colors. The regression test covers timing, endpoint colors and reduced motion.
 
 The shared navigation and Home work links use the same 180 ms easing, including the expanded mobile menu. The light and dark hover colors and reduced-motion behavior are covered by the Home navigation regression.
 

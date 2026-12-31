@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Go, Page } from "./PublicPersonal";
+import { Go, Page, portfolio } from "./PublicPersonal";
 import Home from "./Home";
 import About from "./About";
 import Source from "./Source";
@@ -12,32 +12,41 @@ export const folders = [
   {
     id: "profile",
     name: "Profile",
-    screens: ["qE3GaSLvjVfe2aDaLAYEKU", "i4tj7omakXaXfqeGwKqUNp"],
+    screens: ["khjHdRGnhDyRdRN3r3xQ2p", "cpBXzLgSYwneo3rUgnhhSP"],
   },
   {
     id: "code",
     name: "Software",
     screens: [
-      "mqnyAzfpbQaDvrs5dGePy3",
-      "vVGNhMpJK8SjdKBBQoeSsu",
-      "jMCtiBUwft32UabJssf8zp",
+      "aTWxLxRiZsDtaidwxxweqs",
+      "iCdVL3wEvBkryTsT5mr3QL",
+      "i5SKNfPHpmW4D35A6UQ9Fd",
     ],
   },
   {
     id: "portfolio",
     name: "Photography and contact",
-    screens: ["xyq39nJskb9BzLDKEZZrM6", "fKkkmNs27sxMETtwFAdjhP"],
+    screens: ["wv1oPbTW4PwuYLGRL9geog", "xzV6vLgFfJReSDBWSHLyq2"],
   },
 ];
 export const args = {
   contactEmail: "hello@quinton.com",
-  portfolioUrl: "../portfolio/index.html",
+  portfolioUrl: portfolio,
 };
 export const argTypes = {
   contactEmail: { control: "text" },
   portfolioUrl: { control: "text" },
 };
 export const pages: Record<Page, string> = {
+  home: "khjHdRGnhDyRdRN3r3xQ2p",
+  about: "cpBXzLgSYwneo3rUgnhhSP",
+  source: "aTWxLxRiZsDtaidwxxweqs",
+  project: "iCdVL3wEvBkryTsT5mr3QL",
+  consulting: "i5SKNfPHpmW4D35A6UQ9Fd",
+  photo: "wv1oPbTW4PwuYLGRL9geog",
+  contact: "xzV6vLgFfJReSDBWSHLyq2",
+};
+const legacyPages: Record<Page, string> = {
   home: "qE3GaSLvjVfe2aDaLAYEKU",
   about: "i4tj7omakXaXfqeGwKqUNp",
   source: "mqnyAzfpbQaDvrs5dGePy3",
@@ -47,7 +56,7 @@ export const pages: Record<Page, string> = {
   contact: "fKkkmNs27sxMETtwFAdjhP",
 };
 const pageByStart: Record<string, Page> = Object.fromEntries(
-  Object.entries(pages).map(([name, id]) => [id, name as Page]),
+  [...Object.entries(pages), ...Object.entries(legacyPages)].map(([name, id]) => [id, name as Page]),
 );
 type Props = Partial<typeof args> & { start?: string };
 export default function Prototype(props: Props) {

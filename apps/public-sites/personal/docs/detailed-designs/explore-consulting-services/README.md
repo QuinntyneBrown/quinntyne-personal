@@ -1,8 +1,10 @@
 # Explore consulting services
 
+> Historical design proposal from the monorepo. See the [current design index](../../design-reference.md) and [verification](../../verification.md).
+
 ## Overview
 
-The consulting services screen (`0Consulting`, screen `jMCtiBUwft32UabJssf8zp`) within the personal public website (`sAqBkJNBPaXGaqf4D76iVT`) outlines Quinntyne's software consulting engagements and connects prospective clients directly to two next steps: reviewing open-source work on `0Source` or reaching out through `0Contact` with the `Software consulting` topic ready for use. No Quinntyne Life OS workspace backend, CRM endpoint, or visitor tracking service runs on the public site.
+The consulting services screen (`0Consulting`, screen [Consulting](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=i5SKNfPHpmW4D35A6UQ9Fd)) within the personal public website ([Quinntyne Brown](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=wLA5drg4JRYvaa1siW3n8q)) outlines Quinntyne's software consulting engagements and connects prospective clients directly to two next steps: reviewing open-source work on `0Source` or reaching out through `0Contact` with the `Software consulting` topic ready for use. No Quinntyne Life OS workspace backend, CRM endpoint, or visitor tracking service runs on the public site.
 
 This document defines two local terms at first use:
 

@@ -1,8 +1,10 @@
 # Read personal biography
 
+> Historical design proposal from the monorepo. See the [current design index](../../design-reference.md) and [verification](../../verification.md).
+
 ## Overview
 
-The personal biography screen (`0About`, screen `i4tj7omakXaXfqeGwKqUNp`) sits inside the personal public website (`sAqBkJNBPaXGaqf4D76iVT`) and provides visitors with Quinntyne's background together with a direct path to selected photographs. Like the rest of the personal site, `0About` runs strictly as a static, anonymous, read-only client view served over HTTPS with no Quinntyne Life OS workspace backend, database, or server-side API.
+The personal biography screen (`0About`, screen [About](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=cpBXzLgSYwneo3rUgnhhSP)) sits inside the personal public website ([Quinntyne Brown](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=wLA5drg4JRYvaa1siW3n8q)) and provides visitors with Quinntyne's background together with a direct path to selected photographs. Like the rest of the personal site, `0About` runs strictly as a static, anonymous, read-only client view served over HTTPS with no Quinntyne Life OS workspace backend, database, or server-side API.
 
 This document defines two local terms at first use:
 

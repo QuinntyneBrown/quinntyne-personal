@@ -7,7 +7,7 @@ export type Page =
 export type Go = (page: Page, slug?: string) => void;
 export type Props = { go?: Go };
 export const hub = "https://github.com/QuinntyneBrown";
-export const portfolio = "../portfolio/index.html";
+export const portfolio = "https://photography.quinntyne.local/index.html";
 export const email = "hello@quinton.com";
 export const avatar = "./images/avatar-400.webp";
 export const photos = [

@@ -10,7 +10,7 @@ import {
   photos,
   portfolio,
 } from "./PublicPersonal";
-export const args = { portfolioUrl: "../portfolio/index.html" };
+export const args = { portfolioUrl: portfolio };
 export const argTypes = { portfolioUrl: { control: "text" } };
 export default function Photography(props: Props & Partial<typeof args>) {
   const { go, portfolioUrl } = { ...args, ...props };

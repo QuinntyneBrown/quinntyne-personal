@@ -1,8 +1,10 @@
 # View photography showcase
 
+> Historical design proposal from the monorepo. See the [current design index](../../design-reference.md) and [verification](../../verification.md).
+
 ## Overview
 
-The personal photography showcase screen (`0Photography`, screen `xyq39nJskb9BzLDKEZZrM6`) within the personal public website (`sAqBkJNBPaXGaqf4D76iVT`) introduces Quinntyne's photography through a fixed three-image showcase paired with an interactive modal viewer, a link to the standalone public photography portfolio (`h4TRcp6wwoWg5vNibS1813`), and a session contact link to `0Contact`. The screen runs entirely in the visitor's browser from prebuilt static HTML, CSS, JavaScript, and web-derivative image assets served over HTTPS, with no Quinntyne Life OS workspace backend, media API, or server-side session state.
+The personal photography showcase screen (`0Photography`, screen [Photography](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=wv1oPbTW4PwuYLGRL9geog)) within the personal public website ([Quinntyne Brown](https://www.magicpatterns.com/os/vfRT1YhdYcz4PCJu93XGxd?file=wLA5drg4JRYvaa1siW3n8q)) introduces Quinntyne's photography through a fixed three-image showcase paired with an interactive modal viewer, a link to the standalone public photography portfolio (`h4TRcp6wwoWg5vNibS1813`), and a session contact link to `0Contact`. The screen runs entirely in the visitor's browser from prebuilt static HTML, CSS, JavaScript, and web-derivative image assets served over HTTPS, with no Quinntyne Life OS workspace backend, media API, or server-side session state.
 
 This document defines three local terms at first use:
 

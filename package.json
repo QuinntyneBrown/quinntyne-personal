@@ -1,0 +1,34 @@
+{
+  "name": "quinntyne-personal",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node scripts/dev.js start personal",
+    "start:personal": "npm start --",
+    "start:gateway": "node scripts/local-gateway.js",
+    "build": "node scripts/build-public-sites.js",
+    "build:personal": "npm run build -- personal",
+    "screenshots": "node scripts/screenshots.js",
+    "pretest": "npm run build",
+    "test": "node --test --test-concurrency=4",
+    "test:personal": "node --test apps/public-sites/personal/tests/*.test.js",
+    "test:isolation": "node --test tests/repo-isolation.test.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/dm-mono": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^0.577.0",
+    "playwright": "1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}
